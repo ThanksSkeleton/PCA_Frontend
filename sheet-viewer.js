@@ -14,18 +14,6 @@
     detail_1: 'Detail 1', detail_2: 'Detail 2', detail_3: 'Detail 3',
   };
 
-  function link(label, url, download) {
-    const anchor = document.createElement('a');
-    anchor.textContent = label;
-    anchor.href = url;
-    if (download) anchor.download = download;
-    else {
-      anchor.target = '_blank';
-      anchor.rel = 'noopener';
-    }
-    return anchor;
-  }
-
   function resetSheet() {
     if (profile.parentElement !== artworks.parentElement) {
       artworks.after(profile);
@@ -39,7 +27,7 @@
   }
 
   function cropFigure(student, sheet, key) {
-    const {url, rect} = sheet.crops[key];
+    const [x, y, width, height] = sheet.crops[key].rect;
     const label = labels[key];
     const figure = document.createElement('figure');
     figure.className = 'artwork';
@@ -47,16 +35,21 @@
     scroller.className = 'sheet-scroll';
     scroller.tabIndex = 0;
     scroller.setAttribute('aria-label', label + ' crop at native size');
-    const open = link('', url);
+    const open = document.createElement('a');
+    open.href = sheet.source;
+    open.target = '_blank';
+    open.rel = 'noopener';
     open.dataset.nativeSize = '';
     const image = document.createElement('img');
     image.alt = student.hero + ' · ' + label;
-    image.width = rect[2];
-    image.height = rect[3];
+    image.style.width = width + 'px';
+    image.style.height = height + 'px';
+    image.style.objectFit = 'none';
+    image.style.objectPosition = `-${x}px -${y}px`;
     image.addEventListener('error', () => {
       if (viewer.contains(image)) resetSheet();
     }, {once: true});
-    image.src = url;
+    image.src = sheet.source;
     open.append(image);
     scroller.append(open);
     figure.append(scroller);
@@ -114,15 +107,6 @@
     if (!Object.hasOwn(window.aiSheets, student.slug)) return;
     const sheet = window.aiSheets[student.slug];
 
-    const actions = document.createElement('div');
-    actions.className = 'sheet-actions';
-    actions.append(
-      link('Open full sheet', sheet.source),
-      link('Download full sheet', sheet.source, student.ai_portrait),
-      link('Download reconstructed PNG', sheet.reconstruction, student.slug + '-reconstructed.png'),
-      link('Download sheet JSON', sheet.manifest, student.slug + '-sheet.json'),
-    );
-
     const layout = document.createElement('div');
     layout.className = 'sheet-character-grid';
     const head = cropFigure(student, sheet, 'head');
@@ -135,30 +119,34 @@
     if (quotes) artworks.after(quotes);
     layout.append(head, profile, turnaround(student, sheet), details);
 
-    const heading = document.createElement('h2');
-    heading.textContent = 'Artwork palette';
-    const palette = document.createElement('ul');
-    palette.className = 'sheet-palette';
-    for (const {label, hex, oklch} of sheet.palette) {
-      const item = document.createElement('li');
-      const chip = document.createElement('span');
-      chip.className = 'sheet-chip';
-      chip.style.backgroundColor = hex;
-      chip.setAttribute('aria-hidden', 'true');
-      const text = document.createElement('span');
-      const notation = document.createElement('code');
-      notation.textContent = 'oklch(' + oklch.lightness + ' ' + oklch.chroma + ' ' +
-        (oklch.hue_degrees ?? 'none') + ')';
-      if (label) {
-        const name = document.createElement('strong');
-        name.textContent = label;
-        text.append(name, document.createElement('br'));
+    viewer.append(layout);
+    // Only older sheets with measured swatches have palette data.
+    if (sheet.palette?.length) {
+      const heading = document.createElement('h2');
+      heading.textContent = 'Artwork palette';
+      const palette = document.createElement('ul');
+      palette.className = 'sheet-palette';
+      for (const {label, hex, oklch} of sheet.palette) {
+        const item = document.createElement('li');
+        const chip = document.createElement('span');
+        chip.className = 'sheet-chip';
+        chip.style.backgroundColor = hex;
+        chip.setAttribute('aria-hidden', 'true');
+        const text = document.createElement('span');
+        const notation = document.createElement('code');
+        notation.textContent = 'oklch(' + oklch.lightness + ' ' + oklch.chroma + ' ' +
+          (oklch.hue_degrees ?? 'none') + ')';
+        if (label) {
+          const name = document.createElement('strong');
+          name.textContent = label;
+          text.append(name, document.createElement('br'));
+        }
+        text.append(hex, document.createElement('br'), notation);
+        item.append(chip, text);
+        palette.append(item);
       }
-      text.append(hex, document.createElement('br'), notation);
-      item.append(chip, text);
-      palette.append(item);
+      viewer.append(heading, palette);
     }
-    viewer.append(layout, actions, heading, palette);
     fallback.hidden = true;
     viewer.hidden = false;
   };

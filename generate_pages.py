@@ -33,16 +33,18 @@ def versioned_asset(path):
     return f"{path}?v={digest}"
 
 
+SHEETS = json.loads((ROOT / "ai-sheets.json").read_text(encoding="utf-8"))
+
+
 def artwork(student, mode):
+    if mode == "ai":
+        sheet = SHEETS.get(student["slug"])
+        if sheet:
+            return sheet["source"]
     field, directory = ("ai_portrait", "ai_portraits/") if mode == "ai" else ("portrait", "portraits/")
     filename = student.get(field)
     path = directory + filename if filename else PLACEHOLDER
     return path if (ROOT / path).is_file() else PLACEHOLDER
-
-
-def preview_artwork(student, mode):
-    # GM shows both artworks in the browser; its embed uses the original.
-    return artwork(student, "ai" if mode == "ai" else "original")
 
 
 def page(student, url, relative_base, mode="original", section="X1/students/", gallery=False):
@@ -61,8 +63,9 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
     )
     if gm and not gallery and student.get('worst') and student.get('best'):
         description += f"\n{student['worst']} → {student['best']}"
-    image = BASE_URL + quote(preview_artwork(student, mode), safe="/")
-    image_alt = student.get("hero", "") + (" AI reference sheet" if mode == "ai" else " portrait")
+    # Social previews cannot apply the browser sprite clip.
+    image = BASE_URL + quote(artwork(student, "original"), safe="/?=")
+    image_alt = student.get("hero", "") + " portrait"
     attr = lambda value: escape(value, quote=True)
     quotes = (
         '<p id="quotes"><span id="worst" style="color: red"></span> ===&gt; '
@@ -90,8 +93,8 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
         alt = student.get("hero", "") + (" AI reference sheet" if artwork_mode == "ai" else " portrait")
         style = "reference-sheet" if artwork_mode == "ai" else "original-portrait"
         label = f"<figcaption>{caption}</figcaption>" if caption else ""
-        href_attr = "" if restricted else f' href="{attr(quote(src, safe="/"))}"'
-        src_attr = "" if restricted else f' src="{attr(quote(src, safe="/"))}"'
+        href_attr = "" if restricted else f' href="{attr(quote(src, safe="/?="))}"'
+        src_attr = "" if restricted else f' src="{attr(quote(src, safe="/?="))}"'
         return (f'<figure class="artwork {style}">'
                 f'<a id="{image_id}-link"{href_attr} target="_blank" rel="noopener">'
                 f'<img id="{image_id}"{src_attr} alt="{attr(alt)}"></a>'
@@ -191,14 +194,26 @@ def character_select(sheets):
 
     def character_tile(student):
         slug = student["slug"]
-        portrait = (sheets[slug]["crops"]["head"]["url"] if slug in sheets
-                    else quote(artwork(student, "original"), safe="/"))
+        if slug in sheets:
+            sheet = sheets[slug]
+            x, y, width, height = sheet["crops"]["head"]["rect"]
+            # Match the square tile's cover fit and quarter-height alignment.
+            size = min(width, height)
+            x += (width - size) / 2
+            y += (height - size) / 4
+            portrait = (
+                f'<svg aria-hidden="true" viewBox="{x} {y} {size} {size}">'
+                f'<image href="{escape(sheet["source"])}" width="{sheet["width"]}" '
+                f'height="{sheet["height"]}"/></svg>'
+            )
+        else:
+            portrait = f'<img src="{escape(quote(artwork(student, "original"), safe="/"))}" alt="">'
         name = escape(student["hero"])
         playbook = student.get("playbook")
         label = f"<span>{escape(playbook)}</span>" if playbook else ""
         return (
             f'<li><a class="hero-tile" href="ai/students/{quote(slug)}.html">'
-            f'<img src="{escape(portrait)}" alt=""><strong>{name}</strong>{label}</a></li>'
+            f'{portrait}<strong>{name}</strong>{label}</a></li>'
         )
 
     roster = [student for student in RECORDS
@@ -293,7 +308,7 @@ def generate():
     (ROOT / "gm/students.js").write_text(
         "window.students = " + json.dumps(records, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
-    sheets = json.loads((ROOT / "ai-sheets.json").read_text(encoding="utf-8"))
+    sheets = SHEETS
     (ROOT / "ai-sheets.js").write_text(
         "window.aiSheets = " + json.dumps(sheets, ensure_ascii=False) + ";\n", encoding="utf-8"
     )

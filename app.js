@@ -6,15 +6,14 @@ const gm = mode === 'gm';
 const section = document.body.dataset.section;
 const placeholder = 'portraits/placeholder.svg';
 const lightbox = document.getElementById('artwork-lightbox');
-const enlargedArtwork = lightbox.querySelector('img');
 
 document.querySelector('.artworks').addEventListener('click', event => {
   const link = event.target.closest('.artwork a[href]');
   if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   lightbox.classList.toggle('native-sheet-image', link.hasAttribute('data-native-size'));
-  enlargedArtwork.alt = link.querySelector('img').alt;
-  enlargedArtwork.src = link.href;
+  // Keep the sprite's native box and offset when opening a view.
+  lightbox.querySelector('img').replaceWith(link.querySelector('img').cloneNode());
   lightbox.showModal();
 });
 
@@ -24,6 +23,8 @@ lightbox.addEventListener('click', event => {
 
 function artwork(student, artworkMode) {
   if (artworkMode === 'ai') {
+    const sheet = window.aiSheets?.[student.slug];
+    if (sheet) return sheet.source;
     return student.ai_portrait ? 'ai_portraits/' + student.ai_portrait : placeholder;
   }
   return student.portrait ? 'portraits/' + student.portrait : placeholder;
