@@ -4,49 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="../">
-  <title>Prime City Academy</title>
-  <meta name="description" content="Browse Prime City Academy.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://thanksskeleton.github.io/PCA_Frontend/ai/">
-  <meta property="og:title" content="Prime City Academy">
-  <meta property="og:description" content="Browse Prime City Academy.">
-  <meta property="og:image" content="https://thanksskeleton.github.io/PCA_Frontend/portraits/Wendy_Diving_Belle.PNG">
-  <meta property="og:image:alt" content="Diving Belle portrait">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="artwork.css?v=1e3ed39f8c27">
+  <title>Prime City Academy | Masks</title>
   <link rel="stylesheet" href="sheet.css?v=c70a067ad136">
+  <link rel="stylesheet" href="welcome.css?v=accd4dea7c0b">
 </head>
-<body data-mode="ai" data-section="ai/students/">
-  <main class="browser">
-    <div class="sidebar">
-      <a class="hero-navigation-link" href="ai/character-select.html">Character Select</a>
-      <form id="students"></form>
-    </div>
-    <div class="character">
-      <p id="justification" class="restricted" hidden></p>
-      <div id="character-details">
-      <div class="artworks"><div class="sheet-slot"><div id="ai-sheet-fallback"><figure class="artwork reference-sheet"><a id="portrait-link" href="ai_portraits/DivingBelle.png?v=4d897302ca27" target="_blank" rel="noopener"><img id="portrait" src="ai_portraits/DivingBelle.png?v=4d897302ca27" alt="Diving Belle AI reference sheet"></a></figure></div><section id="ai-sheet-view" aria-label="AI sheet views" hidden></section></div></div>
-      <div id="character-profile">
-      <h1 id="hero"></h1>
-      <div id="quirks" class="quirks"><p><b>Aqua Surge:</b> A firehose like blast of water. When used underwater, much stronger.</p><p><b>Aquatic:</b> Belle can breathe and swim freely underwater.</p><p><b>Exoskeleton:</b> A bolted steel frame granting super strength.</p></div>
-      <p id="real-name-row"><span class="real-name-label">Name: </span><span id="real-name"></span></p>
-      <p id="playbook-row"><i id="playbook"></i></p>
-
-      <section id="associated"><h2>Associated Characters</h2><div id="associated-links"><a href="ai/students/octomorph.html">Octomorph</a><br></div></section>
-      </div>
-      </div>
-    </div>
+<body class="character-select">
+  <main class="welcome">
+    <p class="eyebrow">Masks · A one-shot</p>
+    <h1>Prime City Academy</h1>
+    <p>It’s tournament day at Prime City Academy. You’re a hero in training,
+    and the classmate who knows your Quirk best might be your next opponent.</p>
+    <p>Who do you want to impress? What would you risk to win?
+    When the match ends, you still have to share a classroom.</p>
+    <a class="start" href="ai/character-select.html">Character Select →</a>
+    <p class="hint">Choose a playbook to create your own student, pick a premade
+    to jump in, or browse the NPCs to meet your classmates.</p>
   </main>
-  <dialog id="artwork-lightbox" aria-label="Enlarged artwork">
-    <form method="dialog">
-      <button type="submit" aria-label="Close enlarged artwork" autofocus>×</button>
-    </form>
-    <img alt="">
-  </dialog>
-  <script src="students.js?v=c59565ef1676"></script>
-  <script src="ai-sheets.js?v=9d423ae1f64b"></script>
-  <script src="sheet-viewer.js?v=3fb3537295b3"></script>
-  <script src="app.js?v=260f355e628b"></script>
 </body>
 </html>

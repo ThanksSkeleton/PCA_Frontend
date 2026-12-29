@@ -143,6 +143,12 @@ function show(student) {
   }
   document.getElementById('real-name').textContent = student.real || '';
   document.getElementById('real-name-row').hidden = !student.real;
+  const height = document.getElementById('height-row');
+  const inches = student.height_in;
+  height.hidden = !inches;
+  height.textContent = inches
+    ? `Height: ${Math.floor(inches / 12)}′${inches % 12}″ (${Math.round(inches * 2.54)} cm)`
+    : '';
   document.getElementById('playbook').textContent = student.playbook || '';
   document.getElementById('playbook-row').hidden = !student.playbook;
   const associated = document.getElementById('associated');

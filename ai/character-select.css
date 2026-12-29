@@ -36,3 +36,10 @@
   margin-bottom: clamp(.45rem, 1vw, .8rem);
 }
 #playbooks .hero-tile:hover { border-color: #587582; }
+
+.character-select .home { color: #9fe8ff; }
+.hero-tile img { object-fit: contain; object-position: center; }
+@media (max-width: 38rem) {
+  #playbooks .hero-tile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero-tile strong { overflow-wrap: anywhere; }
+}

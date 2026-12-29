@@ -121,9 +121,10 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
         figures = f'<div class="original-artworks">{portrait}<div id="visual-aids"></div></div>'
         if gm:
             figures += sheet_slot
+    prefix = section.removesuffix("students/")
     select_link = (
-        '      <a class="hero-navigation-link" href="ai/character-select.html">Character Select</a>\n'
-        if mode == "ai" else ""
+        f'      <a class="hero-navigation-link" href="{prefix}character-select.html">Character Select</a>\n'
+        if not gm else ""
     )
 
     return f'''<!doctype html>
@@ -155,6 +156,7 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
 {profile_start}      <h1 id="hero"></h1>
       <div id="quirks" class="quirks">{quirk_lines}</div>
       <p id="real-name-row"{'' if student.get('real') else ' hidden'}>{real_name_label}<span id="real-name"></span></p>
+      <p id="height-row" hidden></p>
       <p id="playbook-row"{'' if student.get('playbook') else ' hidden'}><i id="playbook"></i></p>
 {('      ' + quotes) if quotes else ''}
       <section id="associated"{associated_hidden}><h2>Associated Characters</h2><div id="associated-links">{related_links}</div></section>
@@ -180,7 +182,37 @@ def write_page(path, url, base, mode, section, student, gallery=False):
     target.write_text(page(student, url, base, mode, section, gallery), encoding="utf-8")
 
 
-def character_select(sheets):
+def landing(prefix):
+    base = "../" if prefix else "./"
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="{base}">
+  <title>Prime City Academy | Masks</title>
+  <link rel="stylesheet" href="{versioned_asset('sheet.css')}">
+  <link rel="stylesheet" href="{versioned_asset('welcome.css')}">
+</head>
+<body class="character-select">
+  <main class="welcome">
+    <p class="eyebrow">Masks · A one-shot</p>
+    <h1>Prime City Academy</h1>
+    <p>It’s tournament day at Prime City Academy. You’re a hero in training,
+    and the classmate who knows your Quirk best might be your next opponent.</p>
+    <p>Who do you want to impress? What would you risk to win?
+    When the match ends, you still have to share a classroom.</p>
+    <a class="start" href="{prefix}character-select.html">Character Select →</a>
+    <p class="hint">Choose a playbook to create your own student, pick a premade
+    to jump in, or browse the NPCs to meet your classmates.</p>
+  </main>
+</body>
+</html>
+'''
+
+
+def character_select(prefix, sheets):
+    base = "../" if prefix else "./"
     def grid(tiles, indent="      "):
         items = "\n".join(f"{indent}  {tile}" for tile in tiles)
         return f'{indent}<ul class="hero-tile-grid">\n{items}\n{indent}</ul>'
@@ -212,7 +244,7 @@ def character_select(sheets):
         playbook = student.get("playbook")
         label = f"<span>{escape(playbook)}</span>" if playbook else ""
         return (
-            f'<li><a class="hero-tile" href="ai/students/{quote(slug)}.html">'
+            f'<li><a class="hero-tile" href="{prefix}students/{quote(slug)}.html">'
             f'{portrait}<strong>{name}</strong>{label}</a></li>'
         )
 
@@ -250,7 +282,7 @@ def character_select(sheets):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <base href="../">
+  <base href="{base}">
   <title>Character Select | Prime City Academy</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="{versioned_asset('sheet.css')}">
@@ -261,6 +293,7 @@ def character_select(sheets):
   <main>
     <header>
       <h1>Character Select</h1>
+      <a class="home" href="{prefix}index.html">Prime City Academy</a>
     </header>
     <div class="selection-controls" role="group" aria-label="Character select view">
       <button type="button" aria-controls="playbooks" aria-pressed="true">Playbook Selection</button>
@@ -315,19 +348,24 @@ def generate():
 
     # Preserve the existing root and X1 player URLs, and add a separate AI route.
     for prefix, mode, section in (
-        ("", "original", "X1/students/"),
+        ("", "original", "students/"),
         ("X1/", "original", "X1/students/"),
         ("ai/", "ai", "ai/students/"),
         ("gm/", "gm", "gm/students/"),
     ):
         base = "../" if prefix else "./"
-        write_page(prefix + "index.html", BASE_URL + prefix, base, mode, section,
-                   STUDENTS[0], gallery=mode != "gm")
+        if mode == "gm":
+            write_page(prefix + "index.html", BASE_URL + prefix, base, mode, section, STUDENTS[0])
+        else:
+            directory = ROOT / prefix
+            directory.mkdir(exist_ok=True)
+            (directory / "index.html").write_text(landing(prefix), encoding="utf-8")
+            selection = character_select(prefix, sheets if mode == "ai" else {})
+            (directory / "character-select.html").write_text(selection, encoding="utf-8")
         for student in STUDENTS:
             path = prefix + "students/" + student["slug"] + ".html"
             write_page(path, BASE_URL + path, "../" + base if prefix else "../",
                        mode, section, student)
-    (ROOT / "ai/character-select.html").write_text(character_select(sheets), encoding="utf-8")
 
 
 if __name__ == "__main__":

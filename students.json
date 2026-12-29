@@ -10,6 +10,7 @@
       {"file": "exo_example.jpeg", "alt": "Powered exoskeleton frame"}
     ],
     "slug": "diving-belle",
+    "height_in": 68,
     "rating": 3,
     "associated": [
       "octomorph"
@@ -80,6 +81,7 @@
       {"file": "flap cap.avif", "alt": "Cap with a neck flap"}
     ],
     "slug": "sandstorm",
+    "height_in": 65,
     "rating": 3,
     "ai_portrait": "Sandstorm.png",
     "quirks": [
@@ -132,6 +134,7 @@
       {"file": "piped_blazer.webp", "alt": "Navy blazer with white piping"}
     ],
     "slug": "polarity",
+    "height_in": 71,
     "rating": 3,
     "associated": [
       "steelheart"
@@ -165,6 +168,7 @@
     "best": "they have depth, too",
     "portrait": "Ryan_Spectacle.PNG",
     "slug": "spectacle",
+    "height_in": 70,
     "rating": 3,
     "ai_portrait": "Spectacle.png",
     "quirks": [
@@ -216,6 +220,7 @@
       {"file": "Fan_4.webp", "alt": "Blue suit with white gloves, boots, and belt"}
     ],
     "slug": "superposition",
+    "height_in": 67,
     "rating": 3,
     "associated": [
       "doctor-quantum"
@@ -262,6 +267,7 @@
     "best": "That's my empathy",
     "portrait": "Kato_Inversion_v2.PNG",
     "slug": "inversion",
+    "height_in": 70,
     "rating": 3,
     "ai_portrait": "Inversion.png",
     "quirks": [
@@ -297,6 +303,7 @@
     "best": "I have a responsibility",
     "portrait": "clockwork_2.png",
     "slug": "clockwork",
+    "height_in": 63,
     "rating": 3,
     "ai_portrait": "clockwork.png",
     "quirks": [
@@ -336,6 +343,7 @@
       {"file": "badger.jpg", "alt": "Badger with black and white facial markings"}
     ],
     "slug": "badger",
+    "height_in": 71,
     "rating": 3,
     "associated": [
       "deja-vu"
@@ -383,6 +391,7 @@
       {"file": "macho man.avif", "alt": "Macho Man in sunglasses and a fringed wrestling costume"}
     ],
     "slug": "ascend",
+    "height_in": 72,
     "rating": 3,
     "ai_portrait": "Ascend.png",
     "quirks": [
@@ -421,6 +430,7 @@
     "best": "My path doesn't end yet.",
     "portrait": "Basil_Finale.jpg",
     "slug": "finale",
+    "height_in": 69,
     "rating": 2,
     "ai_portrait": "Finale.png",
     "quirks": [
@@ -445,6 +455,7 @@
     "best": "Be the best of both worlds",
     "portrait": "Ko'ona_Gemma_Taku.PNG",
     "slug": "gemma-taku",
+    "height_in": 74,
     "rating": 2,
     "ai_portrait": "GemmaTaku.png",
     "quirks": [
@@ -468,6 +479,7 @@
     "best": "They will know I'm different.",
     "portrait": "Akira_Salvo.jpg",
     "slug": "salvo",
+    "height_in": 68,
     "rating": 2,
     "associated": [
       "killshot"
@@ -492,6 +504,7 @@
       {"file": "cornette.jpg", "alt": "Cornette headdress"}
     ],
     "slug": "phosphorea",
+    "height_in": 64,
     "rating": 1,
     "ai_portrait": "Phosphorea.png",
     "quirks": [
@@ -513,6 +526,7 @@
       {"file": "bee_cardiagn.PNG", "alt": "Yellow cardigan embroidered with bees"}
     ],
     "slug": "honeybee",
+    "height_in": 65,
     "rating": 1,
     "associated": [
       "sovereign"
@@ -542,6 +556,7 @@
       {"file": "jacket.avif", "alt": "Purple-and-white varsity jacket"}
     ],
     "slug": "steelheart",
+    "height_in": 73,
     "rating": 1,
     "associated": [
       "polarity"
@@ -566,6 +581,7 @@
       {"file": "phoenix.jpeg", "alt": "Phoenix with flaming wings"}
     ],
     "slug": "pyre",
+    "height_in": 68,
     "rating": 1,
     "associated": [
       "deja-vu"
