@@ -417,6 +417,8 @@
     "hero": "Finale",
     "real": "Basil Gray",
     "playbook": "Doomed",
+    "worst": "I should be the one to sacrifice.",
+    "best": "My path doesn't end yet.",
     "portrait": "Basil_Finale.jpg",
     "slug": "finale",
     "rating": 2,
@@ -462,6 +464,8 @@
     "hero": "Salvo",
     "real": "Akira Okada",
     "playbook": "Scion",
+    "worst": "They already think it, so why not?",
+    "best": "They will know I'm different.",
     "portrait": "Akira_Salvo.jpg",
     "slug": "salvo",
     "rating": 2,
@@ -502,6 +506,8 @@
     "hero": "Honeybee",
     "real": "Becca Nostros",
     "playbook": "Innocent",
+    "worst": "Each day brings me closer to her. I need to stay as I am.",
+    "best": "I can grow up without becoming her.",
     "portrait": "Becca_Honeybee.PNG",
     "visual_aids": [
       {"file": "bee_cardiagn.PNG", "alt": "Yellow cardigan embroidered with bees"}
@@ -529,6 +535,8 @@
     "hero": "Steelheart",
     "real": "Trevor Wight",
     "playbook": "Joined (Nova)",
+    "worst": "That's just how Thomas and I are.",
+    "best": "I'm my own person, and I'm free to choose.",
     "portrait": "Thomas_Polarize.PNG",
     "visual_aids": [
       {"file": "jacket.avif", "alt": "Purple-and-white varsity jacket"}
@@ -551,6 +559,8 @@
     "hero": "Pyre",
     "real": "Ambrose Gordon",
     "playbook": "Newborn",
+    "worst": "The cycle is eternal. Fulfill my duties and wait for the next.",
+    "best": "Every cycle is different. I have a life to live.",
     "portrait": "Tokoyami.webp",
     "visual_aids": [
       {"file": "phoenix.jpeg", "alt": "Phoenix with flaming wings"}
