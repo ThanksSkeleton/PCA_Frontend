@@ -488,7 +488,12 @@
     "quirks": [
       {
         "name": "Bone Missiles",
-        "description": "Salvo's fingers detach, lose their flesh, and become directed piercing missiles. Fingers regrow over time.",
+        "description": "Salvo's fingers detach, lose their flesh, and become directed piercing missiles.",
+        "gadget": false
+      },
+      {
+        "name": "Flesh Wound",
+        "description": "Limbs regrow.",
         "gadget": false
       }
     ]
