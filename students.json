@@ -5,7 +5,7 @@
     "playbook": "Protege",
     "worst": "You have zero discipline",
     "best": "I can teach them",
-    "portrait": "Wendy_Diving_Belle.PNG",
+    "portrait": "students/diving-belle.png",
     "visual_aids": [
       {"file": "exo_example.jpeg", "alt": "Powered exoskeleton frame"}
     ],
@@ -76,7 +76,7 @@
     "playbook": "Beacon",
     "worst": "I can't afford to fight fair",
     "best": "I need to set an example",
-    "portrait": "Steve_Sandstorm.PNG",
+    "portrait": "students/sandstorm.png",
     "visual_aids": [
       {"file": "flap cap.avif", "alt": "Cap with a neck flap"}
     ],
@@ -129,7 +129,7 @@
     "playbook": "Nova",
     "worst": "You're ants",
     "best": "We cover each other",
-    "portrait": "Trevor_Steelheart.PNG",
+    "portrait": "students/polarity.png",
     "visual_aids": [
       {"file": "piped_blazer.webp", "alt": "Navy blazer with white piping"}
     ],
@@ -166,7 +166,7 @@
     "playbook": "Star",
     "worst": "I'm the only one who's real",
     "best": "they have depth, too",
-    "portrait": "Ryan_Spectacle.PNG",
+    "portrait": "students/spectacle.png",
     "slug": "spectacle",
     "height_in": 70,
     "rating": 3,
@@ -215,7 +215,7 @@
     "playbook": "Legacy",
     "worst": "I should rule",
     "best": "The world belongs to everyone",
-    "portrait": "Cassie_SuperPosition.png",
+    "portrait": "students/superposition.png",
     "visual_aids": [
       {"file": "Fan_4.webp", "alt": "Blue suit with white gloves, boots, and belt"}
     ],
@@ -265,7 +265,7 @@
     "playbook": "Delinquent",
     "worst": "I hear your fear and I like it",
     "best": "That's my empathy",
-    "portrait": "Kato_Inversion_v2.PNG",
+    "portrait": "students/inversion.png",
     "slug": "inversion",
     "height_in": 70,
     "rating": 3,
@@ -301,7 +301,7 @@
     "playbook": "Brain",
     "worst": "Not my problem",
     "best": "I have a responsibility",
-    "portrait": "clockwork_2.png",
+    "portrait": "students/clockwork.png",
     "slug": "clockwork",
     "height_in": 63,
     "rating": 3,
@@ -338,8 +338,8 @@
     "playbook": "Transformed",
     "worst": "Leave me alone",
     "best": "I'm with you all",
-    "portrait": "hazmat.PNG",
     "visual_aids": [
+      {"file": "hazmat.PNG", "alt": "Hazmat suit reference"},
       {"file": "badger.jpg", "alt": "Badger with black and white facial markings"}
     ],
     "slug": "badger",
@@ -385,7 +385,7 @@
     "playbook": "Bull",
     "worst": "Just blow it up",
     "best": "Careful, they're here",
-    "portrait": "Jacob_Ascend.PNG",
+    "portrait": "students/ascend.png",
     "visual_aids": [
       {"file": "carrot top.jpg", "alt": "Carrot Top with long red curls"},
       {"file": "macho man.avif", "alt": "Macho Man in sunglasses and a fringed wrestling costume"}
@@ -428,7 +428,7 @@
     "playbook": "Doomed",
     "worst": "I should be the one to sacrifice.",
     "best": "My path doesn't end yet.",
-    "portrait": "Basil_Finale.jpg",
+    "portrait": "students/finale.png",
     "slug": "finale",
     "height_in": 69,
     "rating": 2,
@@ -453,7 +453,7 @@
     "playbook": "Outsider",
     "worst": "Nothing to learn here",
     "best": "Be the best of both worlds",
-    "portrait": "Ko'ona_Gemma_Taku.PNG",
+    "portrait": "students/gemma-taku.png",
     "slug": "gemma-taku",
     "height_in": 74,
     "rating": 2,
@@ -477,7 +477,7 @@
     "playbook": "Scion",
     "worst": "They already think it, so why not?",
     "best": "They will know I'm different.",
-    "portrait": "Akira_Salvo.jpg",
+    "portrait": "students/salvo.png",
     "slug": "salvo",
     "height_in": 68,
     "rating": 2,
@@ -504,7 +504,7 @@
     "playbook": "Seeker",
     "worst": "You're deaf to the universe",
     "best": "I'm glad to be the translator",
-    "portrait": "Hanna_Phosphorea.PNG",
+    "portrait": "students/phosphorea.png",
     "visual_aids": [
       {"file": "cornette.jpg", "alt": "Cornette headdress"}
     ],
@@ -526,7 +526,7 @@
     "playbook": "Innocent",
     "worst": "Each day brings me closer to her. I need to stay as I am.",
     "best": "I can grow up without becoming her.",
-    "portrait": "Becca_Honeybee.PNG",
+    "portrait": "students/honeybee.png",
     "visual_aids": [
       {"file": "bee_cardiagn.PNG", "alt": "Yellow cardigan embroidered with bees"}
     ],
@@ -556,7 +556,7 @@
     "playbook": "Joined (Nova)",
     "worst": "That's just how Thomas and I are.",
     "best": "I'm my own person, and I'm free to choose.",
-    "portrait": "Thomas_Polarize.PNG",
+    "portrait": "students/steelheart.png",
     "visual_aids": [
       {"file": "jacket.avif", "alt": "Purple-and-white varsity jacket"}
     ],
@@ -581,8 +581,8 @@
     "playbook": "Newborn",
     "worst": "The cycle is eternal. Fulfill my duties and wait for the next.",
     "best": "Every cycle is different. I have a life to live.",
-    "portrait": "Tokoyami.webp",
     "visual_aids": [
+      {"file": "Tokoyami.webp", "alt": "Tokoyami reference"},
       {"file": "phoenix.jpeg", "alt": "Phoenix with flaming wings"}
     ],
     "slug": "pyre",
@@ -641,7 +641,7 @@
     "playbook": "Caretaker",
     "worst": "Ethics? I don't understand",
     "best": "I'll remember you",
-    "portrait": "Adam_Deja_Vu.PNG",
+    "portrait": "other/deja-vu.png",
     "slug": "deja-vu",
     "rating": 2,
     "category": "other",
@@ -666,7 +666,7 @@
     "hero": "Killshot",
     "real": "Sakada Okada",
     "playbook": "Parent of Scion",
-    "portrait": "Robin_hood.jpg",
+    "portrait": "other/killshot.png",
     "slug": "killshot",
     "category": "other",
     "associated": [
@@ -684,7 +684,7 @@
     "hero": "Sovereign",
     "real": "Rebecca Nostros",
     "playbook": "Innocent (Villain)",
-    "portrait": "old_woman.jpg",
+    "portrait": "other/sovereign.png",
     "visual_aids": [
       {"file": "Joseph_Stalin_official_portrait.jpg", "alt": "Joseph Stalin official portrait"}
     ],
@@ -705,7 +705,7 @@
     "hero": "Octomorph",
     "real": "Akito Hattori",
     "playbook": "Mentor",
-    "portrait": "Akito_Octomorph.PNG",
+    "portrait": "other/octomorph.png",
     "slug": "octomorph",
     "category": "other",
     "associated": [
@@ -723,7 +723,7 @@
     "hero": "Luce",
     "real": "Tonya Price",
     "playbook": "Teacher",
-    "portrait": "Tonya_Luce.PNG",
+    "portrait": "other/luce.png",
     "slug": "luce",
     "category": "other",
     "quirks": [
@@ -738,7 +738,7 @@
     "hero": "Stonesurge",
     "real": "Ikuo Shigeta",
     "playbook": "Counselor",
-    "portrait": "Ikuo_Stonesurge.PNG",
+    "portrait": "other/stonesurge.png",
     "slug": "stonesurge",
     "category": "other",
     "quirks": [
@@ -759,7 +759,7 @@
     "hero": "Dr. Quin Quasar",
     "real": "Quin Quasar",
     "subsection": "Quasar Quintet",
-    "portrait": "Quinten_Doctor_Quantum.PNG",
+    "portrait": "other/dr-quin-quasar.png",
     "visual_aids": [
       {"file": "Fan_4.webp", "alt": "Blue Fantastic Four suit with white gloves, boots, and belt"}
     ],
@@ -781,7 +781,7 @@
     "hero": "Quasimodo Quasar",
     "category": "other",
     "subsection": "Quasar Quintet",
-    "portrait": "sloth.PNG",
+    "portrait": "other/quasimodo-quasar.png",
     "visual_aids": [
       {"file": "Fan_4.webp", "alt": "Blue Fantastic Four suit with white gloves, boots, and belt"}
     ],
@@ -799,7 +799,7 @@
     "real": "Quade Quasar",
     "category": "other",
     "subsection": "Quasar Quintet",
-    "portrait": "Anode.PNG",
+    "portrait": "other/anode.png",
     "visual_aids": [
       {"file": "Van De Graph.jpg", "alt": "Van de Graaff generator"},
       {"file": "Fan_4.webp", "alt": "Blue Fantastic Four suit with white gloves, boots, and belt"}
@@ -818,7 +818,7 @@
     "category": "other",
     "subsection": "Quasar Quintet",
     "playbook": "Villain",
-    "portrait": "HBC.png",
+    "portrait": "other/chaotica.png",
     "visual_aids": [
       {"file": "chaotica_suit.png", "alt": "Chaotica's suit"}
     ],

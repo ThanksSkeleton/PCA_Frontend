@@ -42,6 +42,11 @@ def check_site():
             check_file(link, path)
     for slug, sheet in SHEETS.items():
         check_file(urljoin(BASE_URL, sheet["source"]), slug)
+    for record in GALLERY:
+        if record.get("portrait"):
+            check_file(BASE_URL + "portraits/" + record["portrait"], record["slug"])
+        for aid in record.get("visual_aids", []):
+            check_file(BASE_URL + "portraits/references/" + aid["file"], record["slug"])
     for prefix in ("", "X1/", "ai/", "gm/"):
         for record in GALLERY:
             path = prefix + gallery_path(record)

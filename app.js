@@ -49,16 +49,21 @@ function displayArtwork(student, artworkMode, id) {
 
 function displayVisualAids(student) {
   const gallery = document.getElementById('visual-aids');
+  const portrait = document.querySelector('.original-portrait');
+  portrait.hidden = !student.portrait && Boolean(student.visual_aids?.length);
   gallery.replaceChildren();
   for (const aid of student.visual_aids || []) {
-    const separator = document.createElement('span');
-    separator.className = 'artwork-plus';
-    separator.setAttribute('aria-hidden', 'true');
-    separator.textContent = '+';
+    if (!portrait.hidden || gallery.childElementCount) {
+      const separator = document.createElement('span');
+      separator.className = 'artwork-plus';
+      separator.setAttribute('aria-hidden', 'true');
+      separator.textContent = '+';
+      gallery.append(separator);
+    }
     const figure = document.createElement('figure');
     figure.className = 'artwork';
     const link = document.createElement('a');
-    link.href = new URL('portraits/' + encodeURIComponent(aid.file), base).href;
+    link.href = new URL('portraits/references/' + encodeURIComponent(aid.file), base).href;
     link.target = '_blank';
     link.rel = 'noopener';
     const image = document.createElement('img');
@@ -66,8 +71,9 @@ function displayVisualAids(student) {
     image.src = link.href;
     link.append(image);
     figure.append(link);
-    gallery.append(separator, figure);
+    gallery.append(figure);
   }
+  return portrait.hidden ? gallery.querySelector('img') : null;
 }
 const radios = [];
 const bySlug = new Map(students.map(student => [student.slug, student]));
@@ -127,7 +133,7 @@ function show(student) {
     return;
   }
   const portrait = displayArtwork(student, mode === 'ai' ? 'ai' : 'original', 'portrait');
-  if (mode !== 'ai') displayVisualAids(student);
+  const reference = mode !== 'ai' && displayVisualAids(student);
   if (gm) displayArtwork(student, 'ai', 'ai-portrait');
   window.showAiSheet?.(student);
   const hero = document.getElementById('hero');
@@ -178,7 +184,7 @@ function show(student) {
     document.getElementById('quotes').hidden = !(student.worst && student.best);
   }
 
-  updateMetadata(student, portrait);
+  updateMetadata(student, reference || portrait);
 }
 
 const folderLabels = {

@@ -103,10 +103,18 @@
       "additionalProperties":false,
       "required":["hero","slug","quirks"],
       "if":{"properties":{"category":{"const":"students"}}},
-      "then":{"required":["real","playbook","portrait"],"properties":{"quirks":{"minItems":1}}},
+      "then":{
+        "required":["real","playbook"],
+        "anyOf":[
+          {"required":["portrait"]},
+          {"required":["visual_aids"],"properties":{"visual_aids":{"minItems":1}}}
+        ],
+        "properties":{"quirks":{"minItems":1}}
+      },
       "properties":{
         "hero":{"$ref":"#/$defs/nonempty"},
         "alternate":{"$ref":"#/$defs/nonempty"},
+        "height_in":{"type":"number","exclusiveMinimum":0},
         "real":{"$ref":"#/$defs/nonempty"},
         "playbook":{"$ref":"#/$defs/nonempty"},
         "worst":{"$ref":"#/$defs/nonempty"},

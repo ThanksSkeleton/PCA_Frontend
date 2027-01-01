@@ -20,8 +20,14 @@ Use Python 3.10 or newer. Both scripts use the standard library.
 ## Editing
 
 - Edit character and playbook records in `students.json`.
-- Keep original portraits in `portraits/`. The PCA_Art exporter updates
-  `ai_portraits/` and `ai-sheets.json`.
+- Store original portraits as hero-name PNGs under `portraits/students/` or
+  `portraits/other/`. Set `portrait` relative to `portraits/`, for example
+  `students/diving-belle.png`. The build preserves old image links using
+  `portrait-aliases.json`.
+- Store all visual references in `portraits/references/` and use just the
+  filename in `visual_aids`. If a student has only references, omit `portrait`.
+  The first reference supplies the selection thumbnail and Discord preview.
+- The PCA_Art exporter updates `ai_portraits/` and `ai-sheets.json`.
 - Edit layouts and Discord preview metadata in `generate_pages.py`.
   Shared browser behavior lives in `app.js` and `sheet-viewer.js`.
 - Commit the sources and assets. Each build replaces the ignored `dist/`

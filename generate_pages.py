@@ -66,6 +66,14 @@ def artwork(student, mode):
     return path if (OUTPUT / path).is_file() else PLACEHOLDER
 
 
+def preview_art(student):
+    """Keep a thumbnail for characters who currently have only references."""
+    if not student.get("portrait") and student.get("visual_aids"):
+        first = student["visual_aids"][0]
+        return "portraits/references/" + first["file"], first["alt"]
+    return artwork(student, "original"), student.get("hero", "") + " portrait"
+
+
 def page(student, url, relative_base, mode, prefix, gallery=False):
     gm = mode == "gm"
     has_ai = mode in ("ai", "gm")
@@ -83,8 +91,8 @@ def page(student, url, relative_base, mode, prefix, gallery=False):
     if gm and not gallery and student.get('worst') and student.get('best'):
         description += f"\n{student['worst']} → {student['best']}"
     # Social previews cannot apply the browser sprite clip.
-    image = BASE_URL + quote(artwork(student, "original"), safe="/?=")
-    image_alt = student.get("hero", "") + " portrait"
+    preview, image_alt = preview_art(student)
+    image = BASE_URL + quote(preview, safe="/?=")
     attr = lambda value: escape(value, quote=True)
     quotes = (
         '<p id="quotes"><span id="worst" style="color: red"></span> ===&gt; '
@@ -257,7 +265,8 @@ def character_select(prefix, sheets):
                 f'height="{sheet["height"]}"/></svg>'
             )
         else:
-            portrait = f'<img src="{escape(quote(artwork(student, "original"), safe="/"))}" alt="">'
+            preview, _ = preview_art(student)
+            portrait = f'<img src="{escape(quote(preview, safe="/"))}" alt="">'
         name = escape(student["hero"])
         playbook = student.get("playbook")
         label = f"<span>{escape(playbook)}</span>" if playbook else ""
@@ -350,11 +359,19 @@ def generate():
     for directory in ("portraits", "ai_portraits"):
         shutil.copytree(ROOT / directory, OUTPUT / directory)
 
+    # Keep the old flat image URLs working for previously shared links.
+    portraits = OUTPUT / "portraits"
+    aliases = json.loads((ROOT / "portrait-aliases.json").read_text(encoding="utf-8"))
+    for old, current in aliases.items():
+        shutil.copyfile(portraits / current, portraits / old)
+    for reference in (portraits / "references").iterdir():
+        if reference.is_file():
+            shutil.copyfile(reference, portraits / reference.name)
+
     # Ensure browser data and pre-rendered previews agree even if a mapped file is removed.
     records = [
         student if "justification" in student else
         {**student,
-         "portrait": artwork(student, "original").removeprefix("portraits/"),
          "ai_portrait": student.get("ai_portrait") if artwork(student, "ai") != PLACEHOLDER else None}
         for student in GALLERY
     ]
