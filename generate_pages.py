@@ -11,6 +11,18 @@ BASE_URL = "https://thanksskeleton.github.io/PCA_Frontend/"
 RECORDS = json.loads((ROOT / "students.json").read_text(encoding="utf-8"))
 
 
+def gallery_folder(record):
+    if "justification" in record:
+        return "banned"
+    if record.get("category") == "other":
+        return "npcs"
+    return "students"
+
+
+def gallery_path(record):
+    return f'{gallery_folder(record)}/{quote(record["slug"])}.html'
+
+
 def gallery_record(record):
     """Project typed source data to the existing gallery contract.
 
@@ -18,12 +30,13 @@ def gallery_record(record):
     draft NPCs are not yet exposed in the gallery.
     """
     projected = {key: value for key, value in record.items() if key != "premade"}
+    projected["folder"] = gallery_folder(record)
     if "quirks" in record:
         projected["power"] = " + ".join(quirk["name"] for quirk in record["quirks"])
     return projected
 
 
-STUDENTS = [gallery_record(record) for record in RECORDS if not record.get("draft")]
+GALLERY = [gallery_record(record) for record in RECORDS if not record.get("draft")]
 PLACEHOLDER = "portraits/placeholder.svg"
 
 
@@ -47,7 +60,7 @@ def artwork(student, mode):
     return path if (ROOT / path).is_file() else PLACEHOLDER
 
 
-def page(student, url, relative_base, mode="original", section="X1/students/", gallery=False):
+def page(student, url, relative_base, mode, prefix, gallery=False):
     gm = mode == "gm"
     has_ai = mode in ("ai", "gm")
     data_script = "gm/students.js" if gm else "students.js"
@@ -76,10 +89,10 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
         f'  <meta property="og:image" content="{attr(image)}">\n'
         f'  <meta property="og:image:alt" content="{attr(image_alt)}">\n'
     )
-    related = [next((item for item in STUDENTS if item['slug'] == slug), None)
+    related = [next((item for item in GALLERY if item['slug'] == slug), None)
                for slug in student.get('associated', [])]
     related_links = ''.join(
-        f'<a href="{section}{attr(item["slug"])}.html">{escape(item["hero"])}</a><br>'
+        f'<a href="{prefix}{gallery_path(item)}">{escape(item["hero"])}</a><br>'
         for item in related if item
     )
     associated_hidden = '' if related_links else ' hidden'
@@ -121,7 +134,6 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
         figures = f'<div class="original-artworks">{portrait}<div id="visual-aids"></div></div>'
         if gm:
             figures += sheet_slot
-    prefix = section.removesuffix("students/")
     select_link = (
         f'      <a class="hero-navigation-link" href="{prefix}character-select.html">Character Select</a>\n'
         if not gm else ""
@@ -144,7 +156,7 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="{versioned_asset('artwork.css')}">
 {sheet_style}</head>
-<body data-mode="{mode}" data-section="{section}">
+<body data-mode="{mode}" data-prefix="{prefix}">
   <main class="browser">
     <div class="sidebar">
 {select_link}      <form id="students"></form>
@@ -176,10 +188,10 @@ def page(student, url, relative_base, mode="original", section="X1/students/", g
 '''
 
 
-def write_page(path, url, base, mode, section, student, gallery=False):
+def write_page(path, url, base, mode, prefix, student, gallery=False):
     target = ROOT / path
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(page(student, url, base, mode, section, gallery), encoding="utf-8")
+    target.write_text(page(student, url, base, mode, prefix, gallery), encoding="utf-8")
 
 
 def landing(prefix):
@@ -244,7 +256,7 @@ def character_select(prefix, sheets):
         playbook = student.get("playbook")
         label = f"<span>{escape(playbook)}</span>" if playbook else ""
         return (
-            f'<li><a class="hero-tile" href="{prefix}students/{quote(slug)}.html">'
+            f'<li><a class="hero-tile" href="{prefix}{gallery_path(student)}">'
             f'{portrait}<strong>{name}</strong>{label}</a></li>'
         )
 
@@ -329,7 +341,7 @@ def generate():
         {**student,
          "portrait": artwork(student, "original").removeprefix("portraits/"),
          "ai_portrait": student.get("ai_portrait") if artwork(student, "ai") != PLACEHOLDER else None}
-        for student in STUDENTS
+        for student in GALLERY
     ]
     (ROOT / "students.js").write_text(
         "window.students = " + json.dumps(
@@ -346,26 +358,25 @@ def generate():
         "window.aiSheets = " + json.dumps(sheets, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
 
-    # Preserve the existing root and X1 player URLs, and add a separate AI route.
-    for prefix, mode, section in (
-        ("", "original", "students/"),
-        ("X1/", "original", "X1/students/"),
-        ("ai/", "ai", "ai/students/"),
-        ("gm/", "gm", "gm/students/"),
+    for prefix, mode in (
+        ("", "original"),
+        ("X1/", "original"),
+        ("ai/", "ai"),
+        ("gm/", "gm"),
     ):
         base = "../" if prefix else "./"
         if mode == "gm":
-            write_page(prefix + "index.html", BASE_URL + prefix, base, mode, section, STUDENTS[0])
+            write_page(prefix + "index.html", BASE_URL + prefix, base, mode, prefix, GALLERY[0])
         else:
             directory = ROOT / prefix
             directory.mkdir(exist_ok=True)
             (directory / "index.html").write_text(landing(prefix), encoding="utf-8")
             selection = character_select(prefix, sheets if mode == "ai" else {})
             (directory / "character-select.html").write_text(selection, encoding="utf-8")
-        for student in STUDENTS:
-            path = prefix + "students/" + student["slug"] + ".html"
+        for student in GALLERY:
+            path = prefix + gallery_path(student)
             write_page(path, BASE_URL + path, "../" + base if prefix else "../",
-                       mode, section, student)
+                       mode, prefix, student)
 
 
 if __name__ == "__main__":

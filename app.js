@@ -3,7 +3,7 @@ const list = document.getElementById('students');
 const base = document.querySelector('base').href;
 const mode = document.body.dataset.mode;
 const gm = mode === 'gm';
-const section = document.body.dataset.section;
+const prefix = document.body.dataset.prefix;
 const placeholder = 'portraits/placeholder.svg';
 const lightbox = document.getElementById('artwork-lightbox');
 
@@ -71,15 +71,20 @@ function displayVisualAids(student) {
 }
 const radios = [];
 const bySlug = new Map(students.map(student => [student.slug, student]));
+const byPath = new Map(students.map(student => [galleryUrl(student).pathname, student]));
+
+function galleryUrl(student) {
+  return new URL(prefix + student.folder + '/' + student.slug + '.html', base);
+}
 
 function select(student) {
-  history.pushState(null, '', new URL(section + student.slug + '.html', base));
+  history.pushState(null, '', galleryUrl(student));
   show(student);
 }
 
 function updateMetadata(student, portrait) {
   const restricted = typeof student.justification === 'string';
-  const gallery = !gm && isGalleryUrl();
+  const gallery = !gm && !byPath.has(location.pathname);
   const name = student.hero || student.playbook;
   document.title = gallery ? 'Prime City Academy' : name + ' | Prime City Academy';
   const details = [
@@ -158,7 +163,7 @@ function show(student) {
   associated.hidden = related.length === 0;
   for (const character of related) {
     const link = document.createElement('a');
-    link.href = new URL(section + character.slug + '.html', base).href;
+    link.href = galleryUrl(character).href;
     link.textContent = character.hero;
     link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -176,28 +181,32 @@ function show(student) {
   updateMetadata(student, portrait);
 }
 
+const folderLabels = {
+  students: 'Students',
+  banned: 'Banned Playbooks',
+  npcs: 'Other NPCs',
+};
 const tierLabels = {
   3: 'Solid as PC -OR- NPC',
   2: 'Ok as PC',
   1: 'Difficult as PC',
-  0: 'Not Allowed',
 };
-let currentCategory;
+let currentFolder;
 let currentRating;
 let currentSubsection;
 students.forEach((student, index) => {
-  const category = student.category || 'students';
-  if (category !== currentCategory) {
+  if (student.folder !== currentFolder) {
     const heading = document.createElement('h2');
-    heading.textContent = category === 'other' ? 'Other NPCs' : 'Students';
+    heading.textContent = folderLabels[student.folder];
+    if (student.folder === 'banned') heading.className = 'restricted';
     list.append(heading);
-    currentCategory = category;
+    currentFolder = student.folder;
     currentRating = undefined;
     currentSubsection = undefined;
   }
-  if (category === 'students' && student.rating !== currentRating) {
+  if (student.folder === 'students' && student.rating !== currentRating) {
     const heading = document.createElement('h3');
-    heading.className = student.rating === 0 ? 'tier-heading restricted' : 'tier-heading';
+    heading.className = 'tier-heading';
     heading.textContent = tierLabels[student.rating];
     list.append(heading);
     currentRating = student.rating;
@@ -229,12 +238,7 @@ students.forEach((student, index) => {
 });
 
 function studentFromUrl() {
-  const slug = location.pathname.match(/\/students\/([^/]+)\.html$/)?.[1];
-  return students.find(student => student.slug === slug) || students[0];
-}
-
-function isGalleryUrl() {
-  return !/\/students\/[^/]+\.html$/.test(location.pathname);
+  return byPath.get(location.pathname) || students[0];
 }
 
 window.addEventListener('popstate', () => show(studentFromUrl()));
