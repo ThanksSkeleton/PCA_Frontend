@@ -20,22 +20,32 @@ Use Python 3.10 or newer. Both scripts use the standard library.
 ## Editing
 
 - Edit character and playbook records in `students.json`.
-- Store original portraits as hero-name PNGs under `portraits/students/` or
-  `portraits/other/`. Set `portrait` relative to `portraits/`, for example
-  `students/diving-belle.png`. The build preserves old image links using
-  `portrait-aliases.json`.
-- Store all visual references in `portraits/references/` and use just the
-  filename in `visual_aids`. If a student has only references, omit `portrait`.
-  The first reference supplies the selection thumbnail and Discord preview.
-- The PCA_Art exporter updates `ai_portraits/` and `ai-sheets.json`. Set
-  `ai_portrait` relative to `ai_portraits/`, for example `students/diving-belle.png`.
-  Student sheets go in `students/`, non-student sheets in `other/`, and separate
-  visual references in `references/`. The build keeps old AI image URLs working
-  through `ai-portrait-aliases.json`.
+- Edit original artwork in PCA_Art. Its `characters.json` maps character slugs
+  to portraits and references. Its `students.json` maps approved AI sheets.
+- Select gallery images in this project's `students.json`. Use paths relative to
+  `portraits/` for `portrait` and `ai_portraits/` for `ai_portrait`, such as
+  `students/diving-belle.png`. NPC images go in `other/`. In `visual_aids`, use
+  the reference filename and public alt text. For a character without a portrait,
+  the first reference supplies the selection thumbnail and Discord preview.
 - Edit layouts and Discord preview metadata in `generate_pages.py`.
   Shared browser behavior lives in `app.js` and `sheet-viewer.js`.
 - Commit the sources and assets. Each build replaces the ignored `dist/`
   directory, which is the only directory published to Pages.
+
+## Refreshing gallery artwork
+
+With the two checkouts side by side and PCA_Art's Python environment set up,
+run these commands from PCA_Frontend to refresh the local gallery.
+
+```sh
+../PCA_Art/.venv/bin/python -B ../PCA_Art/export_gallery.py .
+python3 -B check_site.py
+```
+
+Keep the selected copies in `portraits/`, `ai_portraits/` and `ai-sheets.json`
+in this repository so Pages can build independently. The build copies only
+roster-selected images and the local placeholder. Keep unused and archived art
+in PCA_Art. Review the changes before publishing.
 
 The root, `X1/`, `ai/`, and `gm/` galleries each have static pages under
 `students/`, `npcs/`, and `banned/`. Older links under `students/` still serve

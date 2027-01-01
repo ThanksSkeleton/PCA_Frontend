@@ -3,7 +3,7 @@
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 
-from generate_pages import BASE_URL, GALLERY, OUTPUT, SHEETS, gallery_path
+from generate_pages import BASE_URL, GALLERY, OUTPUT, SHEETS, gallery_images, gallery_path
 
 
 class Page(HTMLParser):
@@ -34,6 +34,12 @@ def check_file(url, source):
 
 
 def check_site():
+    published = {path.relative_to(OUTPUT).as_posix()
+                 for folder in ("portraits", "ai_portraits")
+                 for path in (OUTPUT / folder).rglob("*") if path.is_file()}
+    unexpected = published - gallery_images()
+    if unexpected:
+        raise ValueError(f"Artwork outside the gallery selection: {sorted(unexpected)}")
     pages = {}
     for file in OUTPUT.rglob("*.html"):
         path = file.relative_to(OUTPUT).as_posix()

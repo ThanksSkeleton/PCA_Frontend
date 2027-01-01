@@ -349,24 +349,28 @@ def character_select(prefix, sheets):
 '''
 
 
+def gallery_images():
+    """Only include artwork requested by public gallery records."""
+    paths = {PLACEHOLDER}
+    for record in GALLERY:
+        if record.get("portrait"):
+            paths.add("portraits/" + record["portrait"])
+        if record.get("ai_portrait"):
+            paths.add("ai_portraits/" + record["ai_portrait"])
+        for aid in record.get("visual_aids", []):
+            paths.add("portraits/references/" + aid["file"])
+    return paths
+
+
 def generate():
     # Start fresh so removed records and assets cannot survive a rebuild.
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
-    for path in STATIC_FILES:
+    for path in (*STATIC_FILES, *sorted(gallery_images())):
+        if ".." in Path(path).parts:
+            raise ValueError(f"Invalid gallery asset path: {path}")
         (OUTPUT / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / path, OUTPUT / path)
-    for directory, alias_file in (("portraits", "portrait-aliases.json"),
-                                  ("ai_portraits", "ai-portrait-aliases.json")):
-        target = OUTPUT / directory
-        shutil.copytree(ROOT / directory, target, ignore=shutil.ignore_patterns(".gitkeep"))
-        # Keep the old flat image URLs working for previously shared links.
-        aliases = json.loads((ROOT / alias_file).read_text(encoding="utf-8"))
-        for old, current in aliases.items():
-            shutil.copyfile(target / current, target / old)
-    for reference in (OUTPUT / "portraits/references").iterdir():
-        if reference.is_file():
-            shutil.copyfile(reference, OUTPUT / "portraits" / reference.name)
 
     # Ensure browser data and pre-rendered previews agree even if a mapped file is removed.
     records = [
