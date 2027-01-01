@@ -1,7 +1,7 @@
 [
   {
     "hero": "Diving Belle",
-    "real": "Wendy Volis",
+    "real": "Wendy Draper",
     "playbook": "Protege",
     "worst": "You have zero discipline",
     "best": "I can teach them",
@@ -449,7 +449,7 @@
   {
     "hero": "Gemma Taku",
     "alternate": "Hidden Kick",
-    "real": "Ko'ona [No Last Name Given]",
+    "real": "Gemma Taku",
     "playbook": "Outsider",
     "worst": "Nothing to learn here",
     "best": "Be the best of both worlds",
@@ -488,7 +488,12 @@
     "quirks": [
       {
         "name": "Bone Missiles",
-        "description": "Salvo's fingers detach, lose their flesh, and become directed piercing missiles. Fingers regrow over time.",
+        "description": "Salvo's fingers detach, lose their flesh, and become directed piercing missiles.",
+        "gadget": false
+      },
+      {
+        "name": "Flesh Wound",
+        "description": "Limbs regrow.",
         "gadget": false
       }
     ]
@@ -517,7 +522,7 @@
   },
   {
     "hero": "Honeybee",
-    "real": "Becca Nostros",
+    "real": "Rebecca Nostros",
     "playbook": "Innocent",
     "worst": "Each day brings me closer to her. I need to stay as I am.",
     "best": "I can grow up without becoming her.",
