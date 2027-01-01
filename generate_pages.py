@@ -1,12 +1,18 @@
 """Generate static browser pages and mode-specific Discord previews."""
 
 import json
+import shutil
 from hashlib import sha256
 from html import escape
 from pathlib import Path
 from urllib.parse import quote
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent
+OUTPUT = ROOT / "dist"
+STATIC_FILES = (
+    "app.js", "sheet-viewer.js", "artwork.css", "sheet.css", "welcome.css",
+    "ai/character-select.js", "ai/character-select.css",
+)
 BASE_URL = "https://thanksskeleton.github.io/PCA_Frontend/"
 RECORDS = json.loads((ROOT / "students.json").read_text(encoding="utf-8"))
 
@@ -42,7 +48,7 @@ PLACEHOLDER = "portraits/placeholder.svg"
 
 def versioned_asset(path):
     """Use a new URL whenever the referenced file's contents change."""
-    digest = sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+    digest = sha256((OUTPUT / path).read_bytes()).hexdigest()[:12]
     return f"{path}?v={digest}"
 
 
@@ -57,7 +63,7 @@ def artwork(student, mode):
     field, directory = ("ai_portrait", "ai_portraits/") if mode == "ai" else ("portrait", "portraits/")
     filename = student.get(field)
     path = directory + filename if filename else PLACEHOLDER
-    return path if (ROOT / path).is_file() else PLACEHOLDER
+    return path if (OUTPUT / path).is_file() else PLACEHOLDER
 
 
 def page(student, url, relative_base, mode, prefix, gallery=False):
@@ -189,7 +195,7 @@ def page(student, url, relative_base, mode, prefix, gallery=False):
 
 
 def write_page(path, url, base, mode, prefix, student, gallery=False):
-    target = ROOT / path
+    target = OUTPUT / path
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(page(student, url, base, mode, prefix, gallery), encoding="utf-8")
 
@@ -335,6 +341,15 @@ def character_select(prefix, sheets):
 
 
 def generate():
+    # Start fresh so removed records and assets cannot survive a rebuild.
+    if OUTPUT.exists():
+        shutil.rmtree(OUTPUT)
+    for path in STATIC_FILES:
+        (OUTPUT / path).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / path, OUTPUT / path)
+    for directory in ("portraits", "ai_portraits"):
+        shutil.copytree(ROOT / directory, OUTPUT / directory)
+
     # Ensure browser data and pre-rendered previews agree even if a mapped file is removed.
     records = [
         student if "justification" in student else
@@ -343,18 +358,18 @@ def generate():
          "ai_portrait": student.get("ai_portrait") if artwork(student, "ai") != PLACEHOLDER else None}
         for student in GALLERY
     ]
-    (ROOT / "students.js").write_text(
+    (OUTPUT / "students.js").write_text(
         "window.students = " + json.dumps(
             [{key: value for key, value in student.items() if key not in ("worst", "best")}
              for student in records], ensure_ascii=False
         ) + ";\n", encoding="utf-8"
     )
-    (ROOT / "gm").mkdir(exist_ok=True)
-    (ROOT / "gm/students.js").write_text(
+    (OUTPUT / "gm").mkdir(exist_ok=True)
+    (OUTPUT / "gm/students.js").write_text(
         "window.students = " + json.dumps(records, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
     sheets = SHEETS
-    (ROOT / "ai-sheets.js").write_text(
+    (OUTPUT / "ai-sheets.js").write_text(
         "window.aiSheets = " + json.dumps(sheets, ensure_ascii=False) + ";\n", encoding="utf-8"
     )
 
@@ -368,7 +383,7 @@ def generate():
         if mode == "gm":
             write_page(prefix + "index.html", BASE_URL + prefix, base, mode, prefix, GALLERY[0])
         else:
-            directory = ROOT / prefix
+            directory = OUTPUT / prefix
             directory.mkdir(exist_ok=True)
             (directory / "index.html").write_text(landing(prefix), encoding="utf-8")
             selection = character_select(prefix, sheets if mode == "ai" else {})
@@ -377,6 +392,12 @@ def generate():
             path = prefix + gallery_path(student)
             write_page(path, BASE_URL + path, "../" + base if prefix else "../",
                        mode, prefix, student)
+            # Older Discord messages link to every record under students/.
+            # Serve the full HTML and canonical preview at those URLs too.
+            if student["folder"] != "students":
+                legacy = OUTPUT / prefix / "students" / Path(path).name
+                legacy.parent.mkdir(exist_ok=True)
+                shutil.copyfile(OUTPUT / path, legacy)
 
 
 if __name__ == "__main__":

@@ -4,3 +4,5 @@
 .playwright-mcp/
 *Zone.Identifier
 input/
+/dist/
+__pycache__/

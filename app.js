@@ -238,7 +238,17 @@ students.forEach((student, index) => {
 });
 
 function studentFromUrl() {
-  return byPath.get(location.pathname) || students[0];
+  const current = byPath.get(location.pathname);
+  if (current) return current;
+
+  // Upgrade links shared before NPCs and banned playbooks had their own folders.
+  const legacy = bySlug.get(location.pathname.match(/\/students\/([^/]+)\.html$/)?.[1]);
+  if (!legacy) return students[0];
+  const url = galleryUrl(legacy);
+  url.search = location.search;
+  url.hash = location.hash;
+  history.replaceState(null, '', url);
+  return legacy;
 }
 
 window.addEventListener('popstate', () => show(studentFromUrl()));
