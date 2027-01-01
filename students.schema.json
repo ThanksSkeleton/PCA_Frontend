@@ -120,6 +120,7 @@
         "worst":{"$ref":"#/$defs/nonempty"},
         "best":{"$ref":"#/$defs/nonempty"},
         "portrait":{"$ref":"#/$defs/nonempty"},
+        "headshot":{"type":"string","pattern":"^headshots/[a-z0-9-]+[.]png$"},
         "visual_aids":{"$ref":"#/$defs/visualAids"},
         "ai_portrait":{"$ref":"#/$defs/nonempty"},
         "slug":{"$ref":"#/$defs/slug"},

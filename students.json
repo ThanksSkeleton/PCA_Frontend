@@ -6,6 +6,7 @@
     "worst": "You have zero discipline",
     "best": "I can teach them",
     "portrait": "students/diving-belle.png",
+    "headshot": "headshots/diving-belle.png",
     "visual_aids": [
       {"file": "exo_example.jpeg", "alt": "Powered exoskeleton frame"}
     ],
@@ -77,6 +78,7 @@
     "worst": "I can't afford to fight fair",
     "best": "I need to set an example",
     "portrait": "students/sandstorm.png",
+    "headshot": "headshots/sandstorm.png",
     "visual_aids": [
       {"file": "flap cap.avif", "alt": "Cap with a neck flap"}
     ],
@@ -130,11 +132,11 @@
     "worst": "You're ants",
     "best": "We cover each other",
     "portrait": "students/polarity.png",
+    "headshot": "headshots/polarity.png",
     "visual_aids": [
       {"file": "piped_blazer.webp", "alt": "Navy blazer with white piping"}
     ],
     "slug": "polarity",
-    "headshot": "headshots/Thomas_Polarize.PNG",
     "height_in": 71,
     "rating": 3,
     "associated": [
@@ -168,6 +170,7 @@
     "worst": "I'm the only one who's real",
     "best": "they have depth, too",
     "portrait": "students/spectacle.png",
+    "headshot": "headshots/spectacle.png",
     "slug": "spectacle",
     "height_in": 70,
     "rating": 3,
@@ -217,6 +220,7 @@
     "worst": "I should rule",
     "best": "The world belongs to everyone",
     "portrait": "students/superposition.png",
+    "headshot": "headshots/superposition.png",
     "visual_aids": [
       {"file": "Fan_4.webp", "alt": "Blue suit with white gloves, boots, and belt"}
     ],
@@ -267,6 +271,7 @@
     "worst": "I hear your fear and I like it",
     "best": "That's my empathy",
     "portrait": "students/inversion.png",
+    "headshot": "headshots/inversion.png",
     "slug": "inversion",
     "height_in": 70,
     "rating": 3,
@@ -303,6 +308,7 @@
     "worst": "Not my problem",
     "best": "I have a responsibility",
     "portrait": "students/clockwork.png",
+    "headshot": "headshots/clockwork.png",
     "slug": "clockwork",
     "height_in": 63,
     "rating": 3,
@@ -344,7 +350,6 @@
       {"file": "badger.jpg", "alt": "Badger with black and white facial markings"}
     ],
     "slug": "badger",
-    "headshot": "headshots/ren_headshot.PNG",
     "height_in": 71,
     "rating": 3,
     "associated": [
@@ -388,12 +393,12 @@
     "worst": "Just blow it up",
     "best": "Careful, they're here",
     "portrait": "students/ascend.png",
+    "headshot": "headshots/ascend.png",
     "visual_aids": [
       {"file": "carrot top.jpg", "alt": "Carrot Top with long red curls"},
       {"file": "macho man.avif", "alt": "Macho Man in sunglasses and a fringed wrestling costume"}
     ],
     "slug": "ascend",
-    "headshot": "headshots/Jacob_Anderson_Ascend.PNG",
     "height_in": 72,
     "rating": 3,
     "ai_portrait": "students/ascend.png",
@@ -432,6 +437,7 @@
     "worst": "I should be the one to sacrifice.",
     "best": "My path doesn't end yet.",
     "portrait": "students/finale.png",
+    "headshot": "headshots/finale.png",
     "slug": "finale",
     "height_in": 69,
     "rating": 2,
@@ -457,6 +463,7 @@
     "worst": "Nothing to learn here",
     "best": "Be the best of both worlds",
     "portrait": "students/gemma-taku.png",
+    "headshot": "headshots/gemma-taku.png",
     "slug": "gemma-taku",
     "height_in": 74,
     "rating": 2,
@@ -481,6 +488,7 @@
     "worst": "They already think it, so why not?",
     "best": "They will know I'm different.",
     "portrait": "students/salvo.png",
+    "headshot": "headshots/salvo.png",
     "slug": "salvo",
     "height_in": 68,
     "rating": 2,
@@ -508,6 +516,7 @@
     "worst": "You're deaf to the universe",
     "best": "I'm glad to be the translator",
     "portrait": "students/phosphorea.png",
+    "headshot": "headshots/phosphorea.png",
     "visual_aids": [
       {"file": "cornette.jpg", "alt": "Cornette headdress"}
     ],
@@ -530,6 +539,7 @@
     "worst": "Each day brings me closer to her. I need to stay as I am.",
     "best": "I can grow up without becoming her.",
     "portrait": "students/honeybee.png",
+    "headshot": "headshots/honeybee.png",
     "visual_aids": [
       {"file": "bee_cardiagn.PNG", "alt": "Yellow cardigan embroidered with bees"}
     ],
@@ -560,6 +570,7 @@
     "worst": "That's just how Thomas and I are.",
     "best": "I'm my own person, and I'm free to choose.",
     "portrait": "students/steelheart.png",
+    "headshot": "headshots/steelheart.png",
     "visual_aids": [
       {"file": "jacket.avif", "alt": "Purple-and-white varsity jacket"}
     ],
