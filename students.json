@@ -134,6 +134,7 @@
       {"file": "piped_blazer.webp", "alt": "Navy blazer with white piping"}
     ],
     "slug": "polarity",
+    "headshot": "headshots/Thomas_Polarize.PNG",
     "height_in": 71,
     "rating": 3,
     "associated": [
@@ -343,6 +344,7 @@
       {"file": "badger.jpg", "alt": "Badger with black and white facial markings"}
     ],
     "slug": "badger",
+    "headshot": "headshots/ren_headshot.PNG",
     "height_in": 71,
     "rating": 3,
     "associated": [
@@ -391,6 +393,7 @@
       {"file": "macho man.avif", "alt": "Macho Man in sunglasses and a fringed wrestling costume"}
     ],
     "slug": "ascend",
+    "headshot": "headshots/Jacob_Anderson_Ascend.PNG",
     "height_in": 72,
     "rating": 3,
     "ai_portrait": "students/ascend.png",

@@ -252,7 +252,7 @@ def character_select(prefix, sheets):
 
     def character_tile(student):
         slug = student["slug"]
-        if slug in sheets:
+        if sheets is not None and slug in sheets:
             sheet = sheets[slug]
             x, y, width, height = sheet["crops"]["head"]["rect"]
             # Match the square tile's cover fit and quarter-height alignment.
@@ -264,9 +264,15 @@ def character_select(prefix, sheets):
                 f'<image href="{escape(sheet["source"])}" width="{sheet["width"]}" '
                 f'height="{sheet["height"]}"/></svg>'
             )
+        elif sheets is None and (headshot := student.get("headshot")) and (OUTPUT / "portraits" / headshot).is_file():
+            portrait = f'<img src="portraits/{escape(quote(headshot))}" alt="">'
         else:
-            preview, _ = preview_art(student)
-            portrait = f'<img src="{escape(quote(preview, safe="/"))}" alt="">'
+            portrait = (
+                '<svg class="missing-headshot" aria-hidden="true" viewBox="0 0 100 100">'
+                '<path d="M32 34 C32 11 68 11 68 33 S50 46 50 61" fill="none" '
+                'stroke="#365463" stroke-width="9" stroke-linecap="round"/>'
+                '<circle cx="50" cy="79" r="5.5" fill="#365463"/></svg>'
+            )
         name = escape(student["hero"])
         playbook = student.get("playbook")
         label = f"<span>{escape(playbook)}</span>" if playbook else ""
@@ -353,6 +359,8 @@ def gallery_images():
     """Only include artwork requested by public gallery records."""
     paths = {PLACEHOLDER}
     for record in GALLERY:
+        if (headshot := record.get("headshot")) and (ROOT / "portraits" / headshot).is_file():
+            paths.add("portraits/" + headshot)
         if record.get("portrait"):
             paths.add("portraits/" + record["portrait"])
         if record.get("ai_portrait"):
@@ -396,7 +404,6 @@ def generate():
 
     for prefix, mode in (
         ("", "original"),
-        ("X1/", "original"),
         ("ai/", "ai"),
         ("gm/", "gm"),
     ):
@@ -407,7 +414,7 @@ def generate():
             directory = OUTPUT / prefix
             directory.mkdir(exist_ok=True)
             (directory / "index.html").write_text(landing(prefix), encoding="utf-8")
-            selection = character_select(prefix, sheets if mode == "ai" else {})
+            selection = character_select(prefix, sheets if mode == "ai" else None)
             (directory / "character-select.html").write_text(selection, encoding="utf-8")
         for student in GALLERY:
             path = prefix + gallery_path(student)

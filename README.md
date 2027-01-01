@@ -27,6 +27,8 @@ Use Python 3.10 or newer. Both scripts use the standard library.
   `students/diving-belle.png`. NPC images go in `other/`. In `visual_aids`, use
   the reference filename and public alt text. For a character without a portrait,
   the first reference supplies the selection thumbnail and Discord preview.
+- For non-AI character select, set `headshot` to `headshots/<verified filename>`
+  in students.json. Missing headshots display an SVG question mark.
 - Edit layouts and Discord preview metadata in `generate_pages.py`.
   Shared browser behavior lives in `app.js` and `sheet-viewer.js`.
 - Commit the sources and assets. Each build replaces the ignored `dist/`
@@ -47,7 +49,7 @@ in this repository so Pages can build independently. The build copies only
 roster-selected images and the local placeholder. Keep unused and archived art
 in PCA_Art. Review the changes before publishing.
 
-The root, `X1/`, `ai/`, and `gm/` galleries each have static pages under
+The root, `ai/`, and `gm/` galleries each have static pages under
 `students/`, `npcs/`, and `banned/`. Older links under `students/` still serve
 the full preview and open the canonical page in the browser. All published
 pages, including the GM view, are public.

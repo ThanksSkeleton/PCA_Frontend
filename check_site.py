@@ -59,7 +59,7 @@ def check_site():
             check_file(BASE_URL + "portraits/" + record["portrait"], record["slug"])
         for aid in record.get("visual_aids", []):
             check_file(BASE_URL + "portraits/references/" + aid["file"], record["slug"])
-    for prefix in ("", "X1/", "ai/", "gm/"):
+    for prefix in ("", "ai/", "gm/"):
         for record in GALLERY:
             path = prefix + gallery_path(record)
             preview = pages[path].preview
