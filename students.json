@@ -15,7 +15,7 @@
     "associated": [
       "octomorph"
     ],
-    "ai_portrait": "DivingBelle.png",
+    "ai_portrait": "students/diving-belle.png",
     "quirks": [
       {
         "name": "Aqua Surge",
@@ -83,7 +83,7 @@
     "slug": "sandstorm",
     "height_in": 65,
     "rating": 3,
-    "ai_portrait": "Sandstorm.png",
+    "ai_portrait": "students/sandstorm.png",
     "quirks": [
       {
         "name": "Erosion",
@@ -139,7 +139,7 @@
     "associated": [
       "steelheart"
     ],
-    "ai_portrait": "Polarity.png",
+    "ai_portrait": "students/polarity.png",
     "quirks": [
       {
         "name": "Magnetokinesis",
@@ -170,7 +170,7 @@
     "slug": "spectacle",
     "height_in": 70,
     "rating": 3,
-    "ai_portrait": "Spectacle.png",
+    "ai_portrait": "students/spectacle.png",
     "quirks": [
       {
         "name": "Instant Exposure",
@@ -225,7 +225,7 @@
     "associated": [
       "doctor-quantum"
     ],
-    "ai_portrait": "Superposition.png",
+    "ai_portrait": "students/superposition.png",
     "quirks": [
       {
         "name": "Wave Function Collapse",
@@ -269,7 +269,7 @@
     "slug": "inversion",
     "height_in": 70,
     "rating": 3,
-    "ai_portrait": "Inversion.png",
+    "ai_portrait": "students/inversion.png",
     "quirks": [
       {
         "name": "Wrong Way Down",
@@ -305,7 +305,7 @@
     "slug": "clockwork",
     "height_in": 63,
     "rating": 3,
-    "ai_portrait": "clockwork.png",
+    "ai_portrait": "students/clockwork.png",
     "quirks": [
       {
         "name": "Imp Bots",
@@ -348,7 +348,7 @@
     "associated": [
       "deja-vu"
     ],
-    "ai_portrait": "Badger.png",
+    "ai_portrait": "students/badger.png",
     "quirks": [
       {
         "name": "Slowtime Distortion",
@@ -393,7 +393,7 @@
     "slug": "ascend",
     "height_in": 72,
     "rating": 3,
-    "ai_portrait": "Ascend.png",
+    "ai_portrait": "students/ascend.png",
     "quirks": [
       {
         "name": "Buoyant",
@@ -432,7 +432,7 @@
     "slug": "finale",
     "height_in": 69,
     "rating": 2,
-    "ai_portrait": "Finale.png",
+    "ai_portrait": "students/finale.png",
     "quirks": [
       {
         "name": "Juggle",
@@ -457,7 +457,7 @@
     "slug": "gemma-taku",
     "height_in": 74,
     "rating": 2,
-    "ai_portrait": "GemmaTaku.png",
+    "ai_portrait": "students/gemma-taku.png",
     "quirks": [
       {
         "name": "Chameleon",
@@ -484,7 +484,7 @@
     "associated": [
       "killshot"
     ],
-    "ai_portrait": "salvo.png",
+    "ai_portrait": "students/salvo.png",
     "quirks": [
       {
         "name": "Bone Missiles",
@@ -511,7 +511,7 @@
     "slug": "phosphorea",
     "height_in": 64,
     "rating": 1,
-    "ai_portrait": "Phosphorea.png",
+    "ai_portrait": "students/phosphorea.png",
     "quirks": [
       {
         "name": "Sympathetic Sprouts",
@@ -536,7 +536,7 @@
     "associated": [
       "sovereign"
     ],
-    "ai_portrait": "Honeybee.png",
+    "ai_portrait": "students/honeybee.png",
     "quirks": [
       {
         "name": "Command Insects",
@@ -566,7 +566,7 @@
     "associated": [
       "polarity"
     ],
-    "ai_portrait": "Steelheart.png",
+    "ai_portrait": "students/steelheart.png",
     "quirks": [
       {
         "name": "Create Metal",
@@ -591,7 +591,7 @@
     "associated": [
       "deja-vu"
     ],
-    "ai_portrait": "pyre.png",
+    "ai_portrait": "students/pyre.png",
     "quirks": [
       {
         "name": "Cauterizing Flames",

@@ -43,6 +43,12 @@ def check_site():
     for slug, sheet in SHEETS.items():
         check_file(urljoin(BASE_URL, sheet["source"]), slug)
     for record in GALLERY:
+        if record.get("ai_portrait"):
+            path = "ai_portraits/" + record["ai_portrait"]
+            check_file(BASE_URL + path, record["slug"])
+            sheet = SHEETS.get(record["slug"])
+            if sheet and urlsplit(sheet["source"]).path != path:
+                raise ValueError(f"AI sheet and roster disagree for {record['slug']}")
         if record.get("portrait"):
             check_file(BASE_URL + "portraits/" + record["portrait"], record["slug"])
         for aid in record.get("visual_aids", []):

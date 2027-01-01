@@ -1,6 +1,6 @@
 {
   "diving-belle": {
-    "source": "ai_portraits/DivingBelle.png?v=d2bcd07adfd7",
+    "source": "ai_portraits/students/diving-belle.png?v=d2bcd07adfd7",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -63,7 +63,7 @@
     }
   },
   "sandstorm": {
-    "source": "ai_portraits/Sandstorm.png?v=b05cf7b36d1f",
+    "source": "ai_portraits/students/sandstorm.png?v=b05cf7b36d1f",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -126,7 +126,7 @@
     }
   },
   "polarity": {
-    "source": "ai_portraits/Polarity.png?v=77951c51b1c7",
+    "source": "ai_portraits/students/polarity.png?v=77951c51b1c7",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -189,7 +189,7 @@
     }
   },
   "spectacle": {
-    "source": "ai_portraits/Spectacle.png?v=e020b9da77b6",
+    "source": "ai_portraits/students/spectacle.png?v=e020b9da77b6",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -252,7 +252,7 @@
     }
   },
   "superposition": {
-    "source": "ai_portraits/Superposition.png?v=e3c7d4234326",
+    "source": "ai_portraits/students/superposition.png?v=e3c7d4234326",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -315,7 +315,7 @@
     }
   },
   "inversion": {
-    "source": "ai_portraits/Inversion.png?v=0b7960a989b2",
+    "source": "ai_portraits/students/inversion.png?v=0b7960a989b2",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -378,7 +378,7 @@
     }
   },
   "clockwork": {
-    "source": "ai_portraits/clockwork.png?v=f7a1ad5e015a",
+    "source": "ai_portraits/students/clockwork.png?v=f7a1ad5e015a",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -441,7 +441,7 @@
     }
   },
   "badger": {
-    "source": "ai_portraits/Badger.png?v=039b3f99abfe",
+    "source": "ai_portraits/students/badger.png?v=039b3f99abfe",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -504,7 +504,7 @@
     }
   },
   "ascend": {
-    "source": "ai_portraits/Ascend.png?v=c40cb429c789",
+    "source": "ai_portraits/students/ascend.png?v=c40cb429c789",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -567,7 +567,7 @@
     }
   },
   "finale": {
-    "source": "ai_portraits/Finale.png?v=2dbb76510f31",
+    "source": "ai_portraits/students/finale.png?v=2dbb76510f31",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -630,7 +630,7 @@
     }
   },
   "gemma-taku": {
-    "source": "ai_portraits/GemmaTaku.png?v=403c8b7a6d40",
+    "source": "ai_portraits/students/gemma-taku.png?v=403c8b7a6d40",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -693,7 +693,7 @@
     }
   },
   "salvo": {
-    "source": "ai_portraits/salvo.png?v=d55a8db51f46",
+    "source": "ai_portraits/students/salvo.png?v=d55a8db51f46",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -756,7 +756,7 @@
     }
   },
   "phosphorea": {
-    "source": "ai_portraits/Phosphorea.png?v=20400eec0bef",
+    "source": "ai_portraits/students/phosphorea.png?v=20400eec0bef",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -819,7 +819,7 @@
     }
   },
   "honeybee": {
-    "source": "ai_portraits/Honeybee.png?v=850951eae665",
+    "source": "ai_portraits/students/honeybee.png?v=850951eae665",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -882,7 +882,7 @@
     }
   },
   "steelheart": {
-    "source": "ai_portraits/Steelheart.png?v=f5b9362f936c",
+    "source": "ai_portraits/students/steelheart.png?v=f5b9362f936c",
     "width": 1536,
     "height": 1024,
     "crops": {
@@ -945,7 +945,7 @@
     }
   },
   "pyre": {
-    "source": "ai_portraits/pyre.png?v=843a65c03c82",
+    "source": "ai_portraits/students/pyre.png?v=843a65c03c82",
     "width": 1536,
     "height": 1024,
     "crops": {

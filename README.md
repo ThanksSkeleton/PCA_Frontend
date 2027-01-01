@@ -27,7 +27,11 @@ Use Python 3.10 or newer. Both scripts use the standard library.
 - Store all visual references in `portraits/references/` and use just the
   filename in `visual_aids`. If a student has only references, omit `portrait`.
   The first reference supplies the selection thumbnail and Discord preview.
-- The PCA_Art exporter updates `ai_portraits/` and `ai-sheets.json`.
+- The PCA_Art exporter updates `ai_portraits/` and `ai-sheets.json`. Set
+  `ai_portrait` relative to `ai_portraits/`, for example `students/diving-belle.png`.
+  Student sheets go in `students/`, non-student sheets in `other/`, and separate
+  visual references in `references/`. The build keeps old AI image URLs working
+  through `ai-portrait-aliases.json`.
 - Edit layouts and Discord preview metadata in `generate_pages.py`.
   Shared browser behavior lives in `app.js` and `sheet-viewer.js`.
 - Commit the sources and assets. Each build replaces the ignored `dist/`

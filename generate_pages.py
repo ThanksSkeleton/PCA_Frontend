@@ -356,17 +356,17 @@ def generate():
     for path in STATIC_FILES:
         (OUTPUT / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / path, OUTPUT / path)
-    for directory in ("portraits", "ai_portraits"):
-        shutil.copytree(ROOT / directory, OUTPUT / directory)
-
-    # Keep the old flat image URLs working for previously shared links.
-    portraits = OUTPUT / "portraits"
-    aliases = json.loads((ROOT / "portrait-aliases.json").read_text(encoding="utf-8"))
-    for old, current in aliases.items():
-        shutil.copyfile(portraits / current, portraits / old)
-    for reference in (portraits / "references").iterdir():
+    for directory, alias_file in (("portraits", "portrait-aliases.json"),
+                                  ("ai_portraits", "ai-portrait-aliases.json")):
+        target = OUTPUT / directory
+        shutil.copytree(ROOT / directory, target, ignore=shutil.ignore_patterns(".gitkeep"))
+        # Keep the old flat image URLs working for previously shared links.
+        aliases = json.loads((ROOT / alias_file).read_text(encoding="utf-8"))
+        for old, current in aliases.items():
+            shutil.copyfile(target / current, target / old)
+    for reference in (OUTPUT / "portraits/references").iterdir():
         if reference.is_file():
-            shutil.copyfile(reference, portraits / reference.name)
+            shutil.copyfile(reference, OUTPUT / "portraits" / reference.name)
 
     # Ensure browser data and pre-rendered previews agree even if a mapped file is removed.
     records = [
