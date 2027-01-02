@@ -224,13 +224,13 @@ def landing(prefix):
   <main class="welcome">
     <p class="eyebrow">Masks · A one-shot</p>
     <h1>Prime City Academy</h1>
-    <p>It’s tournament day at Prime City Academy. You’re a hero in training,
-    and the classmate who knows your Quirk best might be your next opponent.</p>
-    <p>Who do you want to impress? What would you risk to win?
-    When the match ends, you still have to share a classroom.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+    tempor incididunt ut labore et dolore magna aliqua.</p>
+    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+    nisi ut aliquip ex ea commodo consequat.</p>
     <a class="start" href="{prefix}character-select.html">Character Select →</a>
-    <p class="hint">Choose a playbook to create your own student, pick a premade
-    to jump in, or browse the NPCs to meet your classmates.</p>
+    <p class="hint">Duis aute irure dolor in reprehenderit in voluptate velit
+    esse cillum dolore eu fugiat nulla pariatur.</p>
   </main>
 </body>
 </html>

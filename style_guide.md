@@ -13,18 +13,29 @@ page. Each hero brings their own palette, silhouette, and personality. Let
 the illustrations and writing give the site its character. Using browser
 defaults also leaves more time to work on the game.
 
-## The “no CSS” look
+## “No CSS” CSS
 
-Use the browser’s own typography, headings, background, margins, underlined
-links, visited colors, focus indicators, and form controls. Ordinary HTML
-lists, paragraphs, and tables do most of the work. There’s no need to add
-retro decorations or make the site look like an in-universe school portal.
+Think of “no makeup” makeup. Use as much CSS as needed to make the page
+feel like natural, ordinary HTML. Judge the result in the browser. A little
+extra space between sections, adjusted paragraph margins, or subtly rounded
+corners on a box can all fit. If the first thing you notice is a coordinated
+theme or a grid of decorated cards, the styling has gone too far.
+
+Start with browser defaults for typography, headings, backgrounds, and form
+controls. Keep links underlined, visited links distinct, and keyboard focus
+easy to see. Ordinary HTML lists, paragraphs, and tables do most of the work.
+Skip retro decorations and the look of an in-universe school portal.
 
 CSS is useful for arranging and viewing the material. Examples include
 wrapping a gallery onto more rows on a phone, keeping a large image within
 the viewport, comparing artwork side by side, and cropping or enlarging a
-reference sheet. Leave the visual treatment of the surrounding page to the
-browser.
+reference sheet.
+
+Keep these intentional exceptions to the understated look.
+
+- Use large, bold plus signs between pieces of artwork.
+- Show restricted entries in red.
+- In the GM view, show the “worst” quote in red and the “best” quote in blue.
 
 ## Home page and writing
 
@@ -33,7 +44,9 @@ Chris,” and a list of links. Give players a direct route to the students.
 As the rules and session guides become available, link them from the same
 index.
 
-Do not write text on the site other than titles. Instead, use Lorem Ipsum placeholders
+Chris writes the site copy. AI must not invent copy. Use the supplied titles
+and put Lorem Ipsum wherever copy is missing. Preserve Chris’s writing,
+including character descriptions, banned playbook explanations, and GM quotes.
 
 ## Character select
 
