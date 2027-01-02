@@ -345,9 +345,12 @@
     "playbook": "Transformed",
     "worst": "Leave me alone",
     "best": "I'm with you all",
+    "portrait": "students/badger.png",
+    "headshot": "headshots/badger.png",
     "visual_aids": [
       {"file": "hazmat.PNG", "alt": "Hazmat suit reference"},
-      {"file": "badger.jpg", "alt": "Badger with black and white facial markings"}
+      {"file": "badger.jpg", "alt": "Badger with black and white facial markings"},
+      {"file": "pink_cloud.PNG", "alt": "Pink cloud"}
     ],
     "slug": "badger",
     "height_in": 71,
@@ -595,9 +598,13 @@
     "playbook": "Newborn",
     "worst": "The cycle is eternal. Fulfill my duties and wait for the next.",
     "best": "Every cycle is different. I have a life to live.",
+    "portrait": "students/pyre.png",
+    "headshot": "headshots/pyre.png",
     "visual_aids": [
       {"file": "Tokoyami.webp", "alt": "Tokoyami reference"},
-      {"file": "phoenix.jpeg", "alt": "Phoenix with flaming wings"}
+      {"file": "phoenix.jpeg", "alt": "Phoenix with flaming wings"},
+      {"file": "sweatpants.avif", "alt": "Sweatpants"},
+      {"file": "yellowstone.avif", "alt": "Yellowstone clothing reference"}
     ],
     "slug": "pyre",
     "height_in": 68,

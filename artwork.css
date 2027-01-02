@@ -1,5 +1,3 @@
-body { background-color: #fefefe; }
-
 .browser {
   display: grid;
   grid-template-columns: minmax(14rem, 35%) minmax(0, 1fr);
@@ -10,8 +8,12 @@ body { background-color: #fefefe; }
 .quirks { margin-block: 1em; }
 .quirks p { margin: .35em 0; }
 .artworks, .original-artworks { display: flex; gap: 1rem; align-items: flex-start; }
-.original-artworks { min-width: 0; max-width: 100%; }
-.original-artworks { gap: clamp(.35rem, 1vw, .85rem); align-items: center; }
+.original-artworks {
+  min-width: 0;
+  max-width: 100%;
+  gap: clamp(.35rem, 1vw, .85rem);
+  align-items: center;
+}
 #visual-aids { display: contents; }
 .original-artworks:has(#visual-aids > .artwork) .artwork { flex: 1 1 0; }
 .artwork-plus {
@@ -57,14 +59,9 @@ body { background-color: #fefefe; }
 #artwork-lightbox button {
   position: absolute;
   inset: .5rem .5rem auto auto;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 2px solid white;
-  border-radius: 50%;
-  background: #222;
-  color: white;
-  font: 1.6rem/1 system-ui, sans-serif;
-  cursor: pointer;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  font-size: 1.25rem;
 }
 body:has(#artwork-lightbox[open]) { overflow: hidden; }
 

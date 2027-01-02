@@ -10,7 +10,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "dist"
 STATIC_FILES = (
-    "app.js", "sheet-viewer.js", "artwork.css", "sheet.css", "welcome.css",
+    "app.js", "sheet-viewer.js", "artwork.css", "sheet.css",
     "ai/character-select.js", "ai/character-select.css",
 )
 BASE_URL = "https://thanksskeleton.github.io/PCA_Frontend/"
@@ -149,7 +149,7 @@ def page(student, url, relative_base, mode, prefix, gallery=False):
         if gm:
             figures += sheet_slot
     select_link = (
-        f'      <a class="hero-navigation-link" href="{prefix}character-select.html">Character Select</a>\n'
+        f'      <a href="{prefix}character-select.html">Character Select</a>\n'
         if not gm else ""
     )
 
@@ -217,19 +217,20 @@ def landing(prefix):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="{base}">
   <title>Prime City Academy | Masks</title>
-  <link rel="stylesheet" href="{versioned_asset('sheet.css')}">
-  <link rel="stylesheet" href="{versioned_asset('welcome.css')}">
+  <link rel="icon" href="data:,">
 </head>
-<body class="character-select">
-  <main class="welcome">
-    <p class="eyebrow">Masks · A one-shot</p>
+<body>
+  <main>
     <h1>Prime City Academy</h1>
+    <p>Masks · A one-shot</p>
     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
     tempor incididunt ut labore et dolore magna aliqua.</p>
     <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
     nisi ut aliquip ex ea commodo consequat.</p>
-    <a class="start" href="{prefix}character-select.html">Character Select →</a>
-    <p class="hint">Duis aute irure dolor in reprehenderit in voluptate velit
+    <ul>
+      <li><a href="{prefix}character-select.html">Character Select →</a></li>
+    </ul>
+    <p>Duis aute irure dolor in reprehenderit in voluptate velit
     esse cillum dolore eu fugiat nulla pariatur.</p>
   </main>
 </body>
@@ -255,7 +256,7 @@ def character_select(prefix, sheets):
         if sheets is not None and slug in sheets:
             sheet = sheets[slug]
             x, y, width, height = sheet["crops"]["head"]["rect"]
-            # Match the square tile's cover fit and quarter-height alignment.
+            # Keep the head near the top of a tall crop.
             size = min(width, height)
             x += (width - size) / 2
             y += (height - size) / 4
@@ -270,15 +271,15 @@ def character_select(prefix, sheets):
             portrait = (
                 '<svg class="missing-headshot" aria-hidden="true" viewBox="0 0 100 100">'
                 '<path d="M32 34 C32 11 68 11 68 33 S50 46 50 61" fill="none" '
-                'stroke="#365463" stroke-width="9" stroke-linecap="round"/>'
-                '<circle cx="50" cy="79" r="5.5" fill="#365463"/></svg>'
+                'stroke="currentColor" stroke-width="9" stroke-linecap="round"/>'
+                '<circle cx="50" cy="79" r="5.5" fill="currentColor"/></svg>'
             )
         name = escape(student["hero"])
         playbook = student.get("playbook")
-        label = f"<span>{escape(playbook)}</span>" if playbook else ""
+        label = f"<i>{escape(playbook)}</i>" if playbook else ""
         return (
             f'<li><a class="hero-tile" href="{prefix}{gallery_path(student)}">'
-            f'{portrait}<strong>{name}</strong>{label}</a></li>'
+            f'{portrait}{name}</a>{label}</li>'
         )
 
     roster = [student for student in RECORDS
@@ -318,15 +319,14 @@ def character_select(prefix, sheets):
   <base href="{base}">
   <title>Character Select | Prime City Academy</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="{versioned_asset('sheet.css')}">
   <link rel="stylesheet" href="{versioned_asset('ai/character-select.css')}">
   <script src="{versioned_asset('ai/character-select.js')}" defer></script>
 </head>
-<body class="character-select">
+<body>
   <main>
     <header>
       <h1>Character Select</h1>
-      <a class="home" href="{prefix}index.html">Prime City Academy</a>
+      <a href="{prefix}index.html">Prime City Academy</a>
     </header>
     <div class="selection-controls" role="group" aria-label="Character select view">
       <button type="button" aria-controls="playbooks" aria-pressed="true">Playbook Selection</button>
