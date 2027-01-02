@@ -31,13 +31,9 @@ browser.
 The home page can be as short as the project title, “A *Masks* game run by
 Chris,” and a list of links. Give players a direct route to the students.
 As the rules and session guides become available, link them from the same
-index. Include a straightforward credits and AI usage link explaining how
-AI contributed to the art and site.
+index.
 
-Write in Chris’s own voice. A personal observation about running the game
-belongs here. A promotional pitch, a string of dramatic questions, or a
-caption explaining what “Meet the Students” means can be left out. Simple
-pages can be short.
+Do not write text on the site other than titles. Instead, use Lorem Ipsum placeholders
 
 ## Character select
 
@@ -53,15 +49,3 @@ Use a borderless thumbnail gallery. **The portrait is the tile.**
   frames, shadows, and custom hover effects.
 - Use ordinary links or native controls to switch between Playbooks,
   Premades, and NPCs.
-
-## Both frontends and future branding
-
-The AI and non-AI frontends share this presentation. The available artwork
-can change what appears on a page and how players inspect it. For example,
-one version might show a portrait and visual aids while the other offers
-front, side, and back views from a turnaround sheet.
-
-Share semantic HTML and layout CSS where practical. Keep meaningful class
-names even when they have no styling today. If paid games bring in players
-who encounter the site before meeting Chris, school branding may make sense.
-That decision can wait until the audience changes.
