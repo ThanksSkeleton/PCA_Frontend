@@ -8,7 +8,8 @@
     "portrait": "students/diving-belle.png",
     "headshot": "headshots/diving-belle.png",
     "visual_aids": [
-      {"file": "exo_example.jpeg", "alt": "Powered exoskeleton frame"}
+      {"file": "exo_example.jpeg", "alt": "Powered exoskeleton frame"},
+      {"file": "teal_wetsuit.PNG", "alt": "Teal wetsuit"}
     ],
     "slug": "diving-belle",
     "height_in": 68,
@@ -80,7 +81,9 @@
     "portrait": "students/sandstorm.png",
     "headshot": "headshots/sandstorm.png",
     "visual_aids": [
-      {"file": "flap cap.avif", "alt": "Cap with a neck flap"}
+      {"file": "flap cap.avif", "alt": "Cap with a neck flap"},
+      {"file": "smoke grenade.jpeg", "alt": "Smoke grenade housing for Sonic Grenades"},
+      {"file": "race suit.webp", "alt": "Racing suit with contrasting trim"}
     ],
     "slug": "sandstorm",
     "height_in": 65,
@@ -134,7 +137,8 @@
     "portrait": "students/polarity.png",
     "headshot": "headshots/polarity.png",
     "visual_aids": [
-      {"file": "piped_blazer.webp", "alt": "Navy blazer with white piping"}
+      {"file": "piped_blazer.webp", "alt": "Navy blazer with white piping"},
+      {"file": "inhibitor collar.webp", "alt": "Inhibitor collar hardware for the cuffs"}
     ],
     "slug": "polarity",
     "height_in": 71,
@@ -171,6 +175,10 @@
     "best": "they have depth, too",
     "portrait": "students/spectacle.png",
     "headshot": "headshots/spectacle.png",
+    "visual_aids": [
+      {"file": "mic.webp", "alt": "Headset microphone and earbud placement"},
+      {"file": "whitney-wolverine.jpg", "alt": "Whitney Wolverine profile for the Golden Gun"}
+    ],
     "slug": "spectacle",
     "height_in": 70,
     "rating": 3,
@@ -272,6 +280,10 @@
     "best": "That's my empathy",
     "portrait": "students/inversion.png",
     "headshot": "headshots/inversion.png",
+    "visual_aids": [
+      {"file": "The_Catcher_in_the_Rye_(1951,_first_edition_cover).jpg", "alt": "The Catcher in the Rye, first edition cover"},
+      {"file": "upside down black smiley face tshirt.PNG", "alt": "Upside-down smiley graphic on a black T-shirt"}
+    ],
     "slug": "inversion",
     "height_in": 70,
     "rating": 3,
@@ -309,6 +321,10 @@
     "best": "I have a responsibility",
     "portrait": "students/clockwork.png",
     "headshot": "headshots/clockwork.png",
+    "visual_aids": [
+      {"file": "coveralls.jpg", "alt": "Work coveralls"},
+      {"file": "robot_devil.webp", "alt": "Robot devil design for Imp Bots"}
+    ],
     "slug": "clockwork",
     "height_in": 63,
     "rating": 3,
@@ -467,6 +483,9 @@
     "best": "Be the best of both worlds",
     "portrait": "students/gemma-taku.png",
     "headshot": "headshots/gemma-taku.png",
+    "visual_aids": [
+      {"file": "thai_martial.jpeg", "alt": "Thai martial arts stance and wraps"}
+    ],
     "slug": "gemma-taku",
     "height_in": 74,
     "rating": 2,
@@ -492,6 +511,9 @@
     "best": "They will know I'm different.",
     "portrait": "students/salvo.png",
     "headshot": "headshots/salvo.png",
+    "visual_aids": [
+      {"file": "medkit.webp", "alt": "Field medical kit"}
+    ],
     "slug": "salvo",
     "height_in": 68,
     "rating": 2,
@@ -521,7 +543,8 @@
     "portrait": "students/phosphorea.png",
     "headshot": "headshots/phosphorea.png",
     "visual_aids": [
-      {"file": "cornette.jpg", "alt": "Cornette headdress"}
+      {"file": "cornette.jpg", "alt": "Cornette headdress"},
+      {"file": "enoki Mushroom.jpg", "alt": "Cluster of enoki mushrooms"}
     ],
     "slug": "phosphorea",
     "height_in": 64,
@@ -575,7 +598,8 @@
     "portrait": "students/steelheart.png",
     "headshot": "headshots/steelheart.png",
     "visual_aids": [
-      {"file": "jacket.avif", "alt": "Purple-and-white varsity jacket"}
+      {"file": "jacket.avif", "alt": "Purple-and-white varsity jacket"},
+      {"file": "inhibitor collar.webp", "alt": "Inhibitor collar hardware for the cuffs"}
     ],
     "slug": "steelheart",
     "height_in": 73,
